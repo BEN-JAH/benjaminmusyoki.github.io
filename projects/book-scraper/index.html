@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book scraper | Benjamin Musyoki</title>
+  <meta name="description" content="A spider that collects 1,000 books from Books to Scrape, a site made for practising web scraping, and turns them into clean records.">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../../index.html">Benjamin Musyoki</a>
+  <nav aria-label="Main"><a class="resume" href="../../index.html#python">All projects</a></nav>
+</header>
+<main id="main" class="wrap">
+  <h1>Book scraper</h1>
+  <p class="lead">A spider that collects 1,000 books from Books to Scrape, a site made for practising web scraping, and turns them into clean records.</p>
+  <p class="tools">Python, Scrapy</p>
+  <p class="files"><a class="btn hot" href="book-scraper.zip" download>Download the project</a> <a class="btn ghost" href="cleandata.json" download>Download the data</a></p>
+<img class="hero-chart" src="../../img/books.webp" width="1000" height="500" alt="Box plot of book prices by star rating. Every rating runs from about £10 to £60, and the medians are £37 for 5 stars, £38 for 4, £34 for 3, £36 for 2 and £35 for 1">
+<h2>The cleaned data</h2>
+<p>The first eight of 1,000 records. Prices, stock and star ratings are stored as numbers.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Stars</th><th>In stock</th></tr></thead><tbody><tr><td>Mesaerion: The Best Science Fiction Stories 1800-1849</td><td>Science fiction</td><td>£37.59</td><td>1</td><td>19</td></tr><tr><td>The Black Maria</td><td>Poetry</td><td>£52.15</td><td>1</td><td>19</td></tr><tr><td>The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics</td><td>Default</td><td>£22.60</td><td>4</td><td>19</td></tr><tr><td>Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991</td><td>Music</td><td>£57.25</td><td>3</td><td>19</td></tr><tr><td>Starving Hearts (Triangular Trade Trilogy, #1)</td><td>Default</td><td>£13.99</td><td>2</td><td>19</td></tr><tr><td>Olio</td><td>Poetry</td><td>£23.88</td><td>1</td><td>19</td></tr><tr><td>Shakespeare&#x27;s Sonnets</td><td>Poetry</td><td>£20.66</td><td>4</td><td>19</td></tr><tr><td>Set Me Free</td><td>Young adult</td><td>£17.46</td><td>5</td><td>19</td></tr></tbody></table></div>
+<h2>Run it</h2>
+<pre tabindex="0"><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+scrapy<span class="w"> </span>crawl<span class="w"> </span>bookspider</code></pre>
+<h2>The spider</h2>
+<p>It visits every catalogue page, then every book on it.</p>
+<pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">scrapy</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">bookscraper.items</span><span class="w"> </span><span class="kn">import</span> <span class="n">BookItem</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BookspiderSpider</span><span class="p">(</span><span class="n">scrapy</span><span class="o">.</span><span class="n">Spider</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Visit every catalogue page, then every book on it."""</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"bookspider"</span>
+    <span class="n">allowed_domains</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"books.toscrape.com"</span><span class="p">]</span>
+    <span class="n">start_urls</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"https://books.toscrape.com/"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">"article.product_pod h3 a::attr(href)"</span><span class="p">)</span><span class="o">.</span><span class="n">getall</span><span class="p">():</span>
+            <span class="k">yield</span> <span class="n">response</span><span class="o">.</span><span class="n">follow</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">parse_book_page</span><span class="p">)</span>
+
+        <span class="n">next_page</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">"li.next a::attr(href)"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">next_page</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">response</span><span class="o">.</span><span class="n">follow</span><span class="p">(</span><span class="n">next_page</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">parse</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_book_page</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+        <span class="c1"># The product table always lists its rows in this order.</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">"td::text"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">"table tr"</span><span class="p">)]</span>
+
+        <span class="k">yield</span> <span class="n">BookItem</span><span class="p">(</span>
+            <span class="n">url</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">url</span><span class="p">,</span>
+            <span class="n">title</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">".product_main h1::text"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span>
+            <span class="n">upc</span><span class="o">=</span><span class="n">table</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">product_type</span><span class="o">=</span><span class="n">table</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="n">price_excl_tax</span><span class="o">=</span><span class="n">table</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+            <span class="n">price_inc_tax</span><span class="o">=</span><span class="n">table</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+            <span class="n">tax</span><span class="o">=</span><span class="n">table</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span>
+            <span class="n">availability</span><span class="o">=</span><span class="n">table</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span>
+            <span class="n">num_reviews</span><span class="o">=</span><span class="n">table</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span>
+            <span class="n">stars</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">"p.star-rating"</span><span class="p">)</span><span class="o">.</span><span class="n">attrib</span><span class="p">[</span><span class="s2">"class"</span><span class="p">],</span>
+            <span class="n">category</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">"ul.breadcrumb li:nth-last-child(2) a::text"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span>
+            <span class="n">description</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">"#product_description + p::text"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span>
+            <span class="n">price</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s2">"p.price_color::text"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span>
+        <span class="p">)</span></code></pre>
+<h2>The cleaning step</h2>
+<p>It trims the text and turns prices, stock and star ratings into numbers.</p>
+<pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">itemadapter</span><span class="w"> </span><span class="kn">import</span> <span class="n">ItemAdapter</span>
+
+<span class="n">STARS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"zero"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"one"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"two"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"three"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"four"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"five"</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BookscraperPipeline</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Trim the text and turn prices, stock and star ratings into numbers."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">process_item</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="n">book</span> <span class="o">=</span> <span class="n">ItemAdapter</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">book</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="c1"># A few books have no description.</span>
+            <span class="n">book</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="k">else</span> <span class="s2">""</span>
+
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"category"</span><span class="p">,</span> <span class="s2">"product_type"</span><span class="p">):</span>
+            <span class="n">book</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="n">book</span><span class="p">[</span><span class="n">field</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+        <span class="c1"># "£51.77" becomes 51.77</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"price_excl_tax"</span><span class="p">,</span> <span class="s2">"price_inc_tax"</span><span class="p">,</span> <span class="s2">"tax"</span><span class="p">):</span>
+            <span class="n">book</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^\d.]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">book</span><span class="p">[</span><span class="n">field</span><span class="p">]))</span>
+
+        <span class="c1"># "In stock (22 available)" becomes 22, and anything without a count becomes 0</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\((\d+) available\)"</span><span class="p">,</span> <span class="n">book</span><span class="p">[</span><span class="s2">"availability"</span><span class="p">])</span>
+        <span class="n">book</span><span class="p">[</span><span class="s2">"availability"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">count</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">count</span> <span class="k">else</span> <span class="mi">0</span>
+
+        <span class="n">book</span><span class="p">[</span><span class="s2">"num_reviews"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">book</span><span class="p">[</span><span class="s2">"num_reviews"</span><span class="p">])</span>
+
+        <span class="c1"># "star-rating Three" becomes 3</span>
+        <span class="n">book</span><span class="p">[</span><span class="s2">"stars"</span><span class="p">]</span> <span class="o">=</span> <span class="n">STARS</span><span class="p">[</span><span class="n">book</span><span class="p">[</span><span class="s2">"stars"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+
+        <span class="k">return</span> <span class="n">item</span></code></pre>
+<h2>Credit</h2>
+<p>Built with the help of <a href="https://scrapeops.io/python-scrapy-playbook/freecodecamp-beginner-course">freeCodeCamp’s Scrapy course</a> by ScrapeOps.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Benjamin Musyoki</p>
+    <p><a href="../../index.html#contact">Contact me</a></p>
+    <p><a href="https://github.com/BEN-JAH">Visit my GitHub profile</a></p>
+  </div>
+</footer>
+</body>
+</html>
