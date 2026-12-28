@@ -42,7 +42,7 @@
     // Smooth wheel scrolling and smooth travel to menu links
     let lenis, tick;
     if (window.Lenis) {
-      lenis = new Lenis({ lerp: 0.11, anchors: { offset: 0 } });
+      lenis = new Lenis({ lerp: 0.14, anchors: { offset: 0 } });
       lenis.on('scroll', ScrollTrigger.update);
       tick = t => lenis.raf(t * 1000);
       gsap.ticker.add(tick);
@@ -54,51 +54,27 @@
     const word = giant.textContent;
     giant.innerHTML = [...word].map(c => `<span aria-hidden="true">${c}</span>`).join('');
     gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .from('.giant span', { yPercent: 110, opacity: 0, duration: 1.1, stagger: 0.05 })
-      .from('.figure', { y: 160, opacity: 0, duration: 1.2 }, 0.25)
-      .from('.o1, .o2', { scale: 0, rotation: -60, duration: 1.1, stagger: 0.12, ease: 'back.out(1.6)' }, 0.7)
+      .from('.giant span', { yPercent: 40, opacity: 0, duration: 0.9, stagger: 0.04 })
+      .from('.figure', { y: 60, opacity: 0, duration: 1 }, 0.25)
+      .from('.o1, .o2', { scale: 0.7, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.6)
       .from('.hero .intro, .hero .actions', { opacity: 0, duration: 0.8 }, 0.8);
 
-    const scrub = (trigger, start, end) => ({ trigger, start, end, scrub: 0.6 });
-    gsap.to('.giant', { yPercent: 45, ease: 'none', scrollTrigger: scrub('.hero', 'top top', 'bottom top') });
+    const scrub = (trigger, start, end) => ({ trigger, start, end, scrub: true });
 
-    // Project pictures slide in opposite directions
-    gsap.to('.row:nth-child(1)', { x: () => -innerWidth * 0.55, ease: 'none', scrollTrigger: scrub('.reel', 'top bottom', 'bottom top') });
-    gsap.to('.row:nth-child(2)', { x: () => innerWidth * 0.5, ease: 'none', scrollTrigger: scrub('.reel', 'top bottom', 'bottom top') });
+    // The strip of project pictures drifts slowly one way
+    gsap.to('.row', { x: () => -innerWidth * 0.3, ease: 'none', scrollTrigger: scrub('.reel', 'top bottom', 'bottom top') });
 
     // Headings start as outlines and fill as they arrive
-    $$('.big').forEach(h => gsap.fromTo(h, { '--f': '0%' }, { '--f': '100%', ease: 'none', scrollTrigger: scrub(h, 'top 88%', 'top 42%') }));
-
-    // The introduction lights up word by word
-    const say = document.querySelector('.say');
-    say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
-    gsap.fromTo('.say span', { opacity: 0.22 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: scrub(say, 'top 82%', 'bottom 55%') });
-
-    // 3D objects drift
-    const far = innerWidth > 700 ? 1 : 0.2;
-    gsap.fromTo('.o3', { y: 160 * far, rotation: -25 }, { y: -160 * far, rotation: 20, ease: 'none', scrollTrigger: scrub('.about', 'top bottom', 'bottom top') });
-    gsap.fromTo('.o4', { y: 260 * far, rotation: 25 }, { y: -200 * far, rotation: -20, ease: 'none', scrollTrigger: scrub('.about', 'top bottom', 'bottom top') });
-    $$('.o1, .o2').forEach((o, i) => { o.classList.add('bob'); o.style.animationDelay = -i * 2 + 's'; });
-    let point;
-    if (matchMedia('(hover: hover)').matches) {
-      const moves = $$('.o1, .o2').map((o, i) => [gsap.quickTo(o, 'x', { duration: 0.9 }), gsap.quickTo(o, 'y', { duration: 0.9 }), i ? -46 : 34]);
-      point = e => moves.forEach(([x, y, by]) => { x((e.clientX / innerWidth - 0.5) * by); y((e.clientY / innerHeight - 0.5) * by); });
-      document.querySelector('.hero').addEventListener('pointermove', point);
-    }
-
-    // Dashboards stack: each one settles back as the next covers it
-    const slabs = $$('.slab');
-    slabs.slice(0, -1).forEach((s, i) => gsap.to(s, { scale: 0.93 + i * 0.015, ease: 'none', scrollTrigger: scrub(slabs[i + 1], 'top bottom', 'top 20%') }));
+    $$('.big').forEach(h => gsap.fromTo(h, { '--f': '0%' }, { '--f': '100%', ease: 'none', scrollTrigger: scrub(h, 'top 92%', 'top 58%') }));
 
     // Everything else rises gently into place
-    $$('.figures > div, .can li, .project, .card, .job, .records li, .certs li, form').forEach(el =>
-      gsap.from(el, { y: 60, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 94%', once: true } }));
+    $$('.say, .figures > div, .can li, .project, .card, .job, .records li, .certs li, form').forEach(el =>
+      gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }));
     gsap.from('.chart i', { scaleY: 0.05, stagger: 0.03, ease: 'none', scrollTrigger: scrub('.chart', 'top bottom', 'bottom bottom') });
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     return () => {
       if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); }
-      if (point) document.querySelector('.hero').removeEventListener('pointermove', point);
       giant.textContent = word;
     };
   });
