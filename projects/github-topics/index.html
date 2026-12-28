@@ -21,8 +21,8 @@
   <p class="lead">A scraper that lists the topics GitHub features, then collects the top repositories in each one with their owners and star counts.</p>
   <p class="tools">Python, BeautifulSoup, Requests, Pandas</p>
   <p class="files"><a class="btn hot" href="github-topics-scraper.ipynb" download>Download the notebook</a></p>
-<img class="hero-chart" src="../../img/github-topics.webp" width="1000" height="500" alt="Bar chart of median stars by topic: Awesome Lists 63.8K, Algorithm 45.9K, Android 44.4K, Command line 36.3K, Compiler 36.1K">
-<p>The chart uses the 600 repositories saved in the notebook, 20 for each of 30 topics. Star counts are from when the notebook was run, so they may differ on GitHub today.</p>
+<img class="hero-chart" src="../../img/github-topics.webp" width="1000" height="500" alt="Dot plot of stars for the top 20 repositories in five topics. The medians are Awesome Lists 63.8K, Algorithm 45.9K, Android 44.4K, Command line 36.3K and Compiler 36.1K">
+<p>The chart shows the five topics with the highest medians, from the 600 repositories saved in the notebook: 20 for each of 30 topics. Star counts are from when the notebook was run, so they may differ on GitHub today.</p>
 <h2>The full notebook</h2>
 <pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">bs4</span><span class="w"> </span><span class="kn">import</span> <span class="n">BeautifulSoup</span></code></pre>
 <pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span></code></pre>

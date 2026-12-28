@@ -68,8 +68,18 @@
     $$('.big').forEach(h => gsap.fromTo(h, { '--f': '0%' }, { '--f': '100%', ease: 'none', scrollTrigger: scrub(h, 'top 92%', 'top 58%') }));
 
     // Everything else rises gently into place
-    $$('.say, .figures > div, .can li, .project, .card, .job, .records li, .certs li, form').forEach(el =>
+    $$('.say, .figures > div, .can li, .project, .card, .records li, .certs li, form').forEach(el =>
       gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }));
+    // Experience: the line draws down to the next role, its dot fills in, then the role arrives
+    $$('.job').forEach(job => {
+      gsap.fromTo(job, { '--grow': 0 }, { '--grow': 1, ease: 'none', scrollTrigger: scrub(job, 'top 75%', 'bottom 75%') });
+      gsap.timeline({ defaults: { ease: 'power2.out' }, scrollTrigger: { trigger: job, start: 'top 82%', once: true } })
+        .fromTo(job, { '--dot': 0 }, { '--dot': 1, duration: 0.45 })
+        .from(job.querySelector('.when'), { opacity: 0, x: -20, duration: 0.6 }, 0.05)
+        .from(job.querySelector('.role'), { opacity: 0, y: 36, duration: 0.75 }, 0.1)
+        .from(job.querySelectorAll('dl > div'), { opacity: 0, y: 12, duration: 0.45, stagger: 0.07 }, 0.3);
+    });
+
     gsap.from('.chart i', { scaleY: 0.05, stagger: 0.03, ease: 'none', scrollTrigger: scrub('.chart', 'top bottom', 'bottom bottom') });
 
     document.fonts.ready.then(() => ScrollTrigger.refresh());

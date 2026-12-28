@@ -1,15 +1,13 @@
-"""Draw the average price of a book for each star rating, from cleandata.json."""
+"""Draw a box plot of book prices for each star rating, from cleandata.json."""
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
 books = pd.read_json("cleandata.json")
-prices = books.groupby("stars")["price"].agg(["mean", "count"])
-print(prices.round(2))
+print(books.groupby("stars")["price"].agg(["mean", "median", "count"]).round(2))
 
-ax = prices["mean"].plot.barh(color="#f8603c", figsize=(8, 4))
-ax.bar_label(ax.containers[0], fmt="£%.2f", padding=4)
-ax.set(title="Average price by star rating", xlabel="Price (£)", ylabel="Stars")
-ax.margins(x=0.12)
+ax = books.boxplot(column="price", by="stars", figsize=(8, 4), whis=(0, 100), grid=False)
+ax.set(title="Book prices by star rating", xlabel="Stars", ylabel="Price (£)")
+ax.figure.suptitle("")
 plt.tight_layout()
-plt.savefig("average-price-by-rating.png", dpi=150)
+plt.savefig("price-by-rating.png", dpi=150)
