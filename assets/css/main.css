@@ -3885,17 +3885,16 @@ body.is-preload #intro:not(.hidden)+#header+#nav {
 }
 
 .category-title {
-	color: #ffffff;
+	color: #212931;
 	font-size: 2.5rem;
 	font-weight: bold;
 	margin-bottom: 1rem;
 	text-transform: uppercase;
 	letter-spacing: 2px;
-	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .category-description {
-	color: rgba(255, 255, 255, 0.8);
+	color: #5b6570;
 	font-size: 1.1rem;
 	font-style: italic;
 	margin: 0;
