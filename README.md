@@ -6,7 +6,7 @@ A static site with no build step. Open `index.html`, or run `python3 -m http.ser
 
 - `index.html` and `style.css`: the page and its design
 - `motion.js`: the menu, smooth scrolling and animation. The page stays still for visitors who ask for reduced motion.
-- `projects/`: Python and automation work
+- `projects/`: Python and automation work. Each folder holds the code and the `index.html` page that shows it.
 - `certificates/`: certificates that open from the page
 - `Benjamin-Musyoki-Resume.pdf`: the resume behind the Resume buttons
 

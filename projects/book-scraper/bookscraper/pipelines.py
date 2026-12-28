@@ -1,65 +1,34 @@
-# Define your item pipelines here
-#
-# Don't forget to add your pipeline to the ITEM_PIPELINES setting
-# See: https://docs.scrapy.org/en/latest/topics/item-pipeline.html
+import re
 
-
-# useful for handling different item types with a single interface
 from itemadapter import ItemAdapter
 
+STARS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+
+
 class BookscraperPipeline:
-        def process_item(self,item,spider):
-                adapter=ItemAdapter(item)
+    """Trim the text and turn prices, stock and star ratings into numbers."""
 
-                #strip all whitespaces from strings
-                field_names=adapter.field_names()
-                for field_name in field_names:
-                        if field_name !='description':
-                           value=adapter.get(field_name)
-                           print(value)
-                           adapter[field_name]=value[0].strip()
+    def process_item(self, item):
+        book = ItemAdapter(item)
 
-                #category and product type --> switch to lower case
-                lowercase_keys=['category','product_type']
-                for lowercase_key in lowercase_keys:
-                        value=adapter.get(lowercase_key)
-                        adapter[lowercase_key]=value.lower()
+        for field, value in book.items():
+            # A few books have no description.
+            book[field] = value.strip() if value else ""
 
-                #Price --> convert to float
-                price_keys=['price','price_excl_tax','price_inc_tax','tax']
-                for price_key in price_keys:
-                        value=adapter.get(price_key)
-                        value=value.replace('£',' ')
-                        adapter[price_key]=float(value)
+        for field in ("category", "product_type"):
+            book[field] = book[field].lower()
 
-                #Availability --> number of books in store
-                availability_string=adapter.get('availability')
-                split_string_array=availability_string.split('(')
-                if len(split_string_array)<2:
-                        adapter['availability']=0
-                else:
-                        availability_array=split_string_array[1].split(' ')
-                        adapter['availability']=int(availability_array[0])   
+        # "£51.77" becomes 51.77
+        for field in ("price", "price_excl_tax", "price_inc_tax", "tax"):
+            book[field] = float(re.sub(r"[^\d.]", "", book[field]))
 
-                #Number of Reviews   
-                num_reviews_string=adapter.get('num_reviews')      
-                adapter['num_reviews']=int(num_reviews_string)
+        # "In stock (22 available)" becomes 22, and anything without a count becomes 0
+        count = re.search(r"\((\d+) available\)", book["availability"])
+        book["availability"] = int(count.group(1)) if count else 0
 
-                #start --> converting text into number
-                stars_string=adapter.get('stars')
-                split_stars_array=stars_string.split(' ') 
-                stars_text_value=split_stars_array[1].lower()
-                if stars_text_value=='zero':
-                       adapter['stars']=0
-                if stars_text_value=='one':
-                       adapter['stars']=1
-                if stars_text_value=='two':
-                       adapter['stars']=2
-                if stars_text_value=='three':
-                       adapter['stars']=3
-                if stars_text_value=='four':
-                       adapter['stars']=4
-                if stars_text_value=='five':
-                       adapter['stars']=5
+        book["num_reviews"] = int(book["num_reviews"])
 
-                return item
+        # "star-rating Three" becomes 3
+        book["stars"] = STARS[book["stars"].split()[-1].lower()]
+
+        return item

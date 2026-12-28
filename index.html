@@ -50,7 +50,7 @@
   </section>
 
   <div class="reel" aria-hidden="true">
-    <div class="row"><img src="img/tile-bank-loan.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-road-accidents.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-sales.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-hospitality.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-sunglasses.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-selenium.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-github-topics.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-bank-loan.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-road-accidents.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-sales.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-hospitality.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-sunglasses.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-selenium.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-github-topics.webp" width="520" height="325" alt="" loading="lazy"></div>
+    <div class="row"><img src="img/tile-bank-loan.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-covid.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-road-accidents.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-sales.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-hospitality.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-sunglasses.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-books.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-github-topics.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-bank-loan.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-covid.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-road-accidents.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-sales.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-hospitality.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-sunglasses.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-books.webp" width="520" height="325" alt="" loading="lazy"><img src="img/tile-github-topics.webp" width="520" height="325" alt="" loading="lazy"></div>
   </div>
 
   <section class="about" aria-labelledby="about-h">
@@ -97,6 +97,7 @@
             <h4>Bank loan report</h4>
             <p>An overview of 38,600 loan applications: amounts funded and received, interest rates and debt-to-income, broken down by month, state, purpose and term.</p>
             <p class="tools">Power BI, KPI cards, maps</p>
+            <a class="btn" href="img/bank-loan.webp" target="_blank" rel="noopener">See the full-size report</a>
           </div>
           <img src="img/bank-loan.webp" width="1326" height="745" loading="lazy" alt="Screenshot of the bank loan report dashboard">
         </article>
@@ -140,17 +141,8 @@
           <a class="btn" href="https://github.com/BEN-JAH/portfolioprojects/blob/main/covid%20portfolio%20project.sql">View the COVID-19 SQL</a>
         </div>
         <figure>
-<pre tabindex="0" aria-label="SQL excerpt from the COVID-19 project"><code><b>SELECT</b> dea.location, dea.date,
-       dea.population, vac.new_vaccinations,
-<mark>       <b>SUM</b>(<b>CONVERT</b>(int, vac.new_vaccinations))
-         <b>OVER</b> (<b>PARTITION BY</b> dea.location
-               <b>ORDER BY</b> dea.location, dea.date)
-         <b>AS</b> rollingpeoplevaccinated</mark><b>FROM</b> CovidDeaths dea
-<b>JOIN</b> CovidVaccinations vac
-  <b>ON</b>  dea.location = vac.location
-  <b>AND</b> dea.date = vac.date
-<b>WHERE</b> dea.continent <b>IS NOT NULL</b></code></pre>
-          <figcaption>The highlighted lines keep the running total for each country.</figcaption>
+          <img src="img/covid-vaccinations.webp" width="1000" height="760" alt="Line chart of vaccine doses given per 100 people by 4 September 2022: United States 184, India 155, South Africa 63, Kenya 39" loading="lazy">
+          <figcaption>The project’s running-total query, applied to vaccination records from Google’s COVID-19 Open Data, up to 4 September 2022.</figcaption>
         </figure>
       </article>
 
@@ -199,32 +191,32 @@
       <h3 class="sub" id="python">Python and automation</h3>
       <div class="cards">
         <article class="card">
-          <a class="shot" href="https://github.com/BEN-JAH/benjaminmusyoki.github.io/blob/main/projects/amazon-sunglasses/amazon-sunglasses-eda.ipynb" tabindex="-1" aria-hidden="true"><img src="img/sunglasses.webp" width="1200" height="509" loading="lazy" alt=""></a>
+          <a class="shot" href="projects/amazon-sunglasses/index.html" tabindex="-1" aria-hidden="true"><img src="img/sunglasses.webp" width="1000" height="500" loading="lazy" alt=""></a>
           <h4>Amazon sunglasses</h4>
           <p>Exploratory analysis of Amazon’s best-selling sunglasses, showing how brands, prices, ratings and review counts relate.</p>
           <p class="tools">Python, Pandas, Matplotlib</p>
-          <a class="go" href="https://github.com/BEN-JAH/benjaminmusyoki.github.io/blob/main/projects/amazon-sunglasses/amazon-sunglasses-eda.ipynb">Open the sunglasses notebook</a>
+          <a class="go" href="projects/amazon-sunglasses/index.html">Open the sunglasses notebook</a>
         </article>
         <article class="card">
-          <a class="shot" href="https://github.com/BEN-JAH/benjaminmusyoki.github.io/blob/main/projects/github-topics/github-topics-scraper.ipynb" tabindex="-1" aria-hidden="true"><img src="img/github-topics.webp" width="1200" height="530" loading="lazy" alt=""></a>
+          <a class="shot" href="projects/github-topics/index.html" tabindex="-1" aria-hidden="true"><img src="img/github-topics.webp" width="1000" height="500" loading="lazy" alt=""></a>
           <h4>GitHub top topics</h4>
           <p>A scraper that lists GitHub’s featured topics, then collects the top repositories in a topic with their owners and star counts.</p>
           <p class="tools">Python, BeautifulSoup, Requests</p>
-          <a class="go" href="https://github.com/BEN-JAH/benjaminmusyoki.github.io/blob/main/projects/github-topics/github-topics-scraper.ipynb">Open the GitHub topics scraper</a>
+          <a class="go" href="projects/github-topics/index.html">Open the GitHub topics scraper</a>
         </article>
         <article class="card">
-          <a class="shot" href="https://github.com/BEN-JAH/benjaminmusyoki.github.io/blob/main/projects/browser-automation/LoginAutomation.java" tabindex="-1" aria-hidden="true"><img src="img/selenium.webp" width="1085" height="760" loading="lazy" alt=""></a>
+          <ol class="flow" aria-label="Stages of the script"><li>Switch prices to US dollars</li><li>Pick New York and the dates</li><li>Set 20 guests and 2 rooms</li><li>Run the search</li></ol>
           <h4>Browser automation</h4>
           <p>A script that drives a travel site on its own: it changes the currency, picks a destination and dates, sets the number of guests and rooms, and runs the search.</p>
           <p class="tools">Java, Selenium WebDriver</p>
-          <a class="go" href="https://github.com/BEN-JAH/benjaminmusyoki.github.io/blob/main/projects/browser-automation/LoginAutomation.java">Open the Selenium script</a>
+          <a class="go" href="projects/browser-automation/index.html">Open the Selenium script</a>
         </article>
         <article class="card">
-          <ol class="flow" aria-label="Stages of the scraper"><li>Visit 1,000 book pages</li><li>Trim the text</li><li>Turn prices and ratings into numbers</li><li>Save clean records</li></ol>
+          <a class="shot" href="projects/book-scraper/index.html" tabindex="-1" aria-hidden="true"><img src="img/books.webp" width="1000" height="500" loading="lazy" alt=""></a>
           <h4>Book scraper</h4>
           <p>A Scrapy spider that collected 1,000 books from a practice site and turned prices, stock and star ratings into numbers. Built with the help of <a href="https://scrapeops.io/python-scrapy-playbook/freecodecamp-beginner-course">freeCodeCamp’s Scrapy course</a>.</p>
           <p class="tools">Python, Scrapy</p>
-          <a class="go" href="https://github.com/BEN-JAH/benjaminmusyoki.github.io/tree/main/projects/book-scraper">Open the book scraper</a>
+          <a class="go" href="projects/book-scraper/index.html">Open the book scraper</a>
         </article>
       </div>
       <p class="more"><a class="btn ghost" href="https://github.com/BEN-JAH">Visit my GitHub profile</a></p>
