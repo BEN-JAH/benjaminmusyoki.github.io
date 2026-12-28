@@ -136,9 +136,9 @@ a.shot:hover img{transform:scale(1.05)}
 .role dt{font-weight:700}
 .role dd{color:#d6d3cd;max-width:58ch}
 .experience .sub{margin-top:clamp(56px,7vw,100px)}
-.records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.records li{background:var(--raised);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,2.6vw,36px)}
-.records h4{font-size:1.4rem}.records p{margin:10px 0 0;color:var(--mute)}
+.records{display:grid;gap:20px}
+.records li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 40px;background:var(--raised);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,2.6vw,36px)}
+.records h4{font-size:1.4rem}.records p{margin:0;color:var(--mute)}
 
 .certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,64px) 32px;margin-top:clamp(40px,6vw,80px)}
 .certs li{display:flex;flex-direction:column;align-items:flex-start}
@@ -233,7 +233,7 @@ footer p{margin:0}footer div.wrap p:last-child{margin-left:auto}
 }
 @media(max-width:700px){
   .big{letter-spacing:-.015em;-webkit-text-stroke-width:1px}
-  .figures,.cards,.certs,.records,.can li{grid-template-columns:minmax(0,1fr)}
+  .figures,.cards,.certs,.can li{grid-template-columns:minmax(0,1fr)}
   .figures div{gap:16px}
   .role dl div{grid-template-columns:minmax(0,1fr)}
   .o3{top:-1%;width:22vw}.o4{top:1%;width:20vw}
