@@ -42,7 +42,7 @@ nav .resume:hover{background:var(--accent);color:var(--ink)}
 .giant span{display:inline-block;text-indent:0}
 .figure{position:absolute;left:50%;bottom:0;height:min(72svh,720px);aspect-ratio:746/1238;transform:translateX(-50%)}
 .figure::before{content:"";position:absolute;left:50%;bottom:-16%;width:min(150%,94vw);aspect-ratio:1;border-radius:50%;background:var(--accent);transform:translateX(-50%);z-index:-1}
-.figure img{height:118%;width:auto;max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.figure img{height:107%;width:auto;max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%)}
 .hero .intro{position:absolute;left:clamp(18px,4vw,60px);bottom:clamp(36px,8svh,84px);width:min(25vw,340px);font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.45;font-weight:500;margin:0}
 .hero .actions{position:absolute;right:clamp(18px,4vw,60px);bottom:clamp(36px,8svh,84px);display:flex;flex-direction:column;gap:12px;margin:0}
 .obj{position:absolute;pointer-events:none;width:clamp(90px,14vw,210px)}
@@ -225,7 +225,7 @@ footer p{margin:0}footer div.wrap p:last-child{margin-left:auto}
   .giant{inset:92px 0 auto}
   .figure{position:relative;height:auto;width:min(76vw,430px);aspect-ratio:746/1100;margin-top:calc(92px + 9vw);overflow:visible}
   .figure::before{width:min(118%,100vw);bottom:-12%}
-  .figure img{height:auto;width:100%;clip-path:inset(0 0 11.1% 0)}
+  .figure img{height:auto;width:100%;clip-path:inset(0 0 1.8% 0)}
   .hero .intro,.hero .actions{position:relative;inset:auto;width:auto;z-index:1}
   .hero .intro{margin:-6px -18px 0;padding:28px 18px 0;background:var(--ink);max-width:none;font-size:1.2rem}
   .hero .actions{flex-direction:row;flex-wrap:wrap;margin-top:22px}
