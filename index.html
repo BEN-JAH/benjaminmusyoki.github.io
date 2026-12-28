@@ -20,14 +20,19 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top wrap">
-  <a class="name" href="#main">Benjamin Musyoki</a>
-  <nav aria-label="Main">
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#main">Benjamin Musyoki</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+      <a class="resume" href="Benjamin-Musyoki-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
@@ -39,7 +44,7 @@
         <p class="lead">I’m Benjamin Musyoki, a data analyst and AI evaluation specialist in Nairobi, Kenya. I work with SQL, Python, Excel and Power BI, and I’m fully open to remote work.</p>
         <p class="actions">
           <a class="btn" href="#projects">See my projects</a>
-          <a class="btn line" href="Benjamin-Musyoki-CV.pdf" download>Download CV</a>
+          <a class="btn line" href="Benjamin-Musyoki-Resume.pdf" target="_blank" rel="noopener">View my resume</a>
         </p>
       </div>
       <div class="portrait">
@@ -69,9 +74,11 @@
     <div class="wrap">
       <div class="head">
         <h2 id="projects-h">Projects</h2>
-        <p>Each one opens on GitHub, where you can read the work itself.</p>
+        <p>Twelve pieces of work in SQL, Power BI, Python and Java.</p>
+        <p class="jump"><a href="#sql">SQL and data modelling</a><a href="#dashboards">Dashboards</a><a href="#python">Python and automation</a></p>
       </div>
 
+      <div id="sql"></div>
       <!-- To add a project, copy one <article class="project"> block and edit it. -->
       <article class="project">
         <div class="project-text">
@@ -137,7 +144,84 @@
         </figure>
       </article>
 
-      <p class="more"><a href="https://github.com/BEN-JAH">See everything on my GitHub profile</a></p>
+    </div>
+  </section>
+
+  <section id="dashboards" class="wrap gallery" aria-labelledby="dash-h">
+    <h3 class="sub" id="dash-h">Dashboards</h3>
+    <!-- To add a dashboard, copy one <article class="card"> block and edit it. -->
+    <div class="cards two">
+        <article class="card">
+          <div class="shot"><img src="img/bank-loan.webp" width="1326" height="745" loading="lazy" alt="Bank loan dashboard with key figures, a monthly trend and breakdowns"></div>
+          <h4>Bank loan report</h4>
+          <p>An overview of 38,600 loan applications: amounts funded and received, interest rates and debt-to-income, broken down by month, state, purpose and term.</p>
+          <p class="tools">Power BI, KPI cards, maps</p>
+        </article>
+        <article class="card">
+          <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiNjZhMDY0ZjMtMDJiNC00YzMxLTk0ZTYtMDAyOGMzNTA3MzM2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" tabindex="-1" aria-hidden="true"><img src="img/road-accidents.webp" width="1315" height="727" loading="lazy" alt=""></a>
+          <h4>Road accidents analysis</h4>
+          <p>Casualties compared year on year and split by severity, vehicle, road type, light and location, with filters for weather and road surface.</p>
+          <p class="tools">Power BI, maps, year-on-year measures</p>
+          <a class="go" href="https://app.powerbi.com/view?r=eyJrIjoiNjZhMDY0ZjMtMDJiNC00YzMxLTk0ZTYtMDAyOGMzNTA3MzM2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9">Open the road accidents dashboard</a>
+        </article>
+        <article class="card">
+          <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiNzhiMjViNTEtOTZlZS00NmY3LTg2ZDYtZTllMWY3ZTczOTg4IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" tabindex="-1" aria-hidden="true"><img src="img/sales.webp" width="1357" height="690" loading="lazy" alt=""></a>
+          <h4>Toy store sales</h4>
+          <p>Sales by month, store and product category for a toy retailer, with year-to-date growth against the previous year and the best-selling products.</p>
+          <p class="tools">Power BI, data modelling, time comparisons</p>
+          <a class="go" href="https://app.powerbi.com/view?r=eyJrIjoiNzhiMjViNTEtOTZlZS00NmY3LTg2ZDYtZTllMWY3ZTczOTg4IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9">Open the sales dashboard</a>
+        </article>
+        <article class="card">
+          <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiNmYzNDcwZjAtYjk3Ny00YjcxLTgzYTUtN2EzMWE5YmI0NGNmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" tabindex="-1" aria-hidden="true"><img src="img/hospitality.webp" width="1204" height="668" loading="lazy" alt=""></a>
+          <h4>Hotel performance</h4>
+          <p>Revenue, occupancy, daily rate and cancellations across a hotel group’s properties, filtered by city, room type, month and week.</p>
+          <p class="tools">Power BI, hospitality metrics</p>
+          <a class="go" href="https://app.powerbi.com/view?r=eyJrIjoiNmYzNDcwZjAtYjk3Ny00YjcxLTgzYTUtN2EzMWE5YmI0NGNmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9">Open the hotel dashboard</a>
+        </article>
+    </div>
+  </section>
+
+  <section id="python" class="python" aria-labelledby="py-h">
+    <div class="wrap">
+      <h3 class="sub" id="py-h">Python and automation</h3>
+      <div class="cards five">
+        <article class="card">
+          <a class="shot" href="https://github.com/fringguske/fringguske/blob/main/visual%20data%20analysis%20with%20python%20.ipynb" tabindex="-1" aria-hidden="true"><img src="img/churn.webp" width="1200" height="522" loading="lazy" alt=""></a>
+          <h4>Telecom customer churn</h4>
+          <p>Visual analysis of what separates customers who leave a telecom operator from those who stay, from simple distributions to dimensionality reduction.</p>
+          <p class="tools">Python, Matplotlib, Seaborn</p>
+          <a class="go" href="https://github.com/fringguske/fringguske/blob/main/visual%20data%20analysis%20with%20python%20.ipynb">Open the churn notebook</a>
+        </article>
+        <article class="card">
+          <a class="shot" href="https://github.com/fringguske/fringguske.github.io/blob/main/amazon%20sunglasses%20EDA.ipynb" tabindex="-1" aria-hidden="true"><img src="img/sunglasses.webp" width="1200" height="509" loading="lazy" alt=""></a>
+          <h4>Amazon sunglasses</h4>
+          <p>Exploratory analysis of sunglasses listed on Amazon, comparing the number of products and average ratings for each brand.</p>
+          <p class="tools">Python, Pandas, Matplotlib</p>
+          <a class="go" href="https://github.com/fringguske/fringguske.github.io/blob/main/amazon%20sunglasses%20EDA.ipynb">Open the sunglasses notebook</a>
+        </article>
+        <article class="card">
+          <a class="shot" href="https://github.com/fringguske/githubtoprepos/blob/main/topreposscraper.ipynb" tabindex="-1" aria-hidden="true"><img src="img/github-topics.webp" width="1200" height="530" loading="lazy" alt=""></a>
+          <h4>GitHub top topics</h4>
+          <p>A scraper that collects GitHub’s top topics with their repositories and usernames.</p>
+          <p class="tools">Python, BeautifulSoup, Requests</p>
+          <a class="go" href="https://github.com/fringguske/githubtoprepos/blob/main/topreposscraper.ipynb">Open the GitHub topics scraper</a>
+        </article>
+        <article class="card">
+          <a class="shot" href="https://github.com/fringguske/fringguske.github.io/blob/main/seleniumwebsiteAutomation.java" tabindex="-1" aria-hidden="true"><img src="img/selenium.webp" width="1085" height="760" loading="lazy" alt=""></a>
+          <h4>Browser automation</h4>
+          <p>A script that drives a travel site on its own: it opens the page, changes the currency and searches for a destination.</p>
+          <p class="tools">Java, Selenium WebDriver</p>
+          <a class="go" href="https://github.com/fringguske/fringguske.github.io/blob/main/seleniumwebsiteAutomation.java">Open the Selenium script</a>
+        </article>
+        <article class="card">
+          <ol class="flow" aria-label="Stages of the scraper"><li>Crawl the pages</li><li>Clean the fields</li><li>Validate each record</li><li>Pass on tidy data</li></ol>
+          <h4>Book scraper</h4>
+          <p>A Scrapy project that crawls book pages, with pipelines that clean and validate the data as it is collected.</p>
+          <p class="tools">Python, Scrapy</p>
+          <a class="go" href="https://github.com/fringguske/fringguske.github.io/tree/main/bookscraper">Open the book scraper</a>
+        </article>
+      </div>
+      <p class="more"><a href="https://github.com/BEN-JAH">Visit my GitHub profile</a></p>
     </div>
   </section>
 
@@ -210,20 +294,23 @@
   </section>
 
   <section class="wrap education" aria-labelledby="edu-h">
-    <div>
-      <h2 id="edu-h">Education</h2>
-      <ul class="records">
-        <li><h3>Master’s study in Data Science</h3><p>Ongoing</p></li>
-        <li><h3>BSc in Applied Statistics with Computing</h3><p>Moi University, Kenya</p></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Certificates and training</h2>
-      <ul class="records">
-        <li><h3>Data Science and Artificial Intelligence</h3><p>Adanian Labs, AI Centre of Excellence Africa and KCB Foundation, May 2024. Four-month programme.</p></li>
-        <li><h3>Introduction to Python for Data Science</h3><p>Moi University, 2024</p></li>
-        <li><h3>Excel Skills for Business</h3><p>Coursera, 2023</p></li>
-        <li><h3>Software Development, Cohort 1</h3><p>Power Learn Project, 2022. Sixteen-week programme.</p></li>
+    <h2 id="edu-h">Education</h2>
+    <ul class="records">
+      <li><h3>Master’s study in Data Science</h3><p>Ongoing</p></li>
+      <li><h3>BSc in Applied Statistics with Computing</h3><p>Moi University, Kenya</p></li>
+    </ul>
+  </section>
+
+  <section id="certificates" class="certificates" aria-labelledby="cert-h">
+    <div class="wrap">
+      <h2 id="cert-h">Certificates and training</h2>
+      <!-- To make a certificate open when clicked, put its file in a "certificates" folder and add this as the last line inside its <li>:
+           <a class="go" href="certificates/FILE-NAME.pdf" target="_blank" rel="noopener">View the NAME certificate</a> -->
+      <ul class="certs">
+        <li><p class="year">2024</p><h3>Data Science and Artificial Intelligence</h3><p>Adanian Labs, AI Centre of Excellence Africa and KCB Foundation</p><p>Four months covering data science, machine learning, AI applications and project work</p></li>
+        <li><p class="year">2024</p><h3>Introduction to Python for Data Science</h3><p>Moi University</p></li>
+        <li><p class="year">2023</p><h3>Excel Skills for Business</h3><p>Coursera</p></li>
+        <li><p class="year">2022</p><h3>Software Development, Cohort 1</h3><p>Power Learn Project</p><p>Sixteen weeks covering databases, Python, web technology and Dart</p></li>
       </ul>
     </div>
   </section>
@@ -257,8 +344,9 @@
   <div class="wrap">
     <p>© 2026 Benjamin Musyoki</p>
     <p>Updated October 2026</p>
-    <p><a href="Benjamin-Musyoki-CV.pdf" download>Download CV</a></p>
+    <p><a href="Benjamin-Musyoki-Resume.pdf" download>Download my resume</a></p>
   </div>
 </footer>
+<script src="motion.js"></script>
 </body>
 </html>
