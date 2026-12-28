@@ -192,11 +192,13 @@ pre .c1,pre .cm,pre .cs{color:#a19f9a}
 pre .nf,pre .nc,pre .nd{color:#fff;font-weight:600}
 
 footer{overflow:hidden}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;padding-block:56px 40px}
-footer p{margin:0}footer p:last-child{margin-left:auto}
-.chart{display:flex;align-items:flex-end;gap:clamp(3px,.6vw,9px);height:clamp(120px,19vw,280px);padding-inline:clamp(6px,1vw,16px)}
-.chart i{flex:1;height:calc(var(--h)*1%);background:#292929;border-radius:999px 999px 0 0;transform-origin:50% 100%}
-.chart i:nth-child(6n+2){background:var(--accent)}.chart i:nth-child(6n+5){background:var(--bone)}
+footer div.wrap{display:flex;flex-wrap:wrap;gap:8px 40px;padding-block:56px 40px}
+footer p{margin:0}footer div.wrap p:last-child{margin-left:auto}
+.trend{position:relative}
+.js .trend{height:clamp(340px,42vw,600px)}
+@media(max-width:700px){.js .trend{height:480px}}
+.trend p{position:relative;z-index:1;padding-top:clamp(56px,7vw,100px);max-width:none;font-size:clamp(1.9rem,4.4vw,4rem);font-weight:900;font-stretch:88%;letter-spacing:-.03em;word-spacing:.06em;line-height:1;pointer-events:none}
+.trend canvas{position:absolute;inset:0;width:100%;height:100%}
 
 @media(max-width:940px){
   .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -240,7 +242,7 @@ footer p{margin:0}footer p:last-child{margin-left:auto}
   .model{grid-template-columns:minmax(0,1fr);gap:20px}
   .model div+div::before{right:auto;left:28px;top:-20px;width:3px;height:20px}
   pre{font-size:.76rem}
-  footer p:last-child{margin-left:0}
+  footer div.wrap p:last-child{margin-left:0}
 }
 @media(prefers-reduced-motion:no-preference){
   /* The 3D objects sink, then rise again */
