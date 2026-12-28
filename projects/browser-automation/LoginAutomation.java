@@ -107,7 +107,7 @@ public class LoginAutomation {
 		WebElement counter = wait.until(ExpectedConditions.presenceOfElementLocated(By.id(counterId)));
 		int current = Integer.parseInt(counter.getAttribute("value"));
 		String button = wanted > current ? "last()" : "1";
-		By press = By.xpath("//input[@id='" + counterId + "']/following-sibling::div//button[" + button + "]");
+		By press = By.xpath("//input[@id='" + counterId + "']/following-sibling::button[" + button + "]");
 		for (int i = 0; i < Math.abs(wanted - current); i++) {
 			click(press);
 		}

@@ -10,4 +10,4 @@ You need Java 17 or later, Maven and Microsoft Edge.
 mvn compile exec:java
 ```
 
-To search for something else, change the values in `main`. Booking.com changes its pages often, so the labels the script looks for may need an update from time to time.
+To search for something else, change the values in `main`. Booking.com changes its pages often, so the labels the script looks for may need an update from time to time. Booking.com sometimes sends automated visits to its general city page instead of the list of results.
