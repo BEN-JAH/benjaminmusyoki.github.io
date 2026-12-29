@@ -53,7 +53,7 @@
   });
   new ResizeObserver(() => { if (tree.classList.contains('open')) drawLines(); }).observe(canvas);
 
-  // Services: a link to one opens it, and "Request this" fills in the form
+  // How I can help: a link to one item opens it, and "Get in touch" fills in the form
   const showService = hash => {
     const service = /^#service-\w+$/.test(hash) && document.querySelector(hash);
     if (service) service.open = true;

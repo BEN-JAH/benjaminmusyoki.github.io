@@ -52,7 +52,7 @@ const SHARED = [
 ];
 const PAGES = {
   'index.html': [
-    [/Projects, services, experience and contact details\./, 'Projects, services and experience.'],
+    [/Projects, experience and contact details\./, 'Projects, experience and certificates.'],
     [/<div class="wrap contact-grid">.*?<\/form>\s*<\/div>/, `<div class="wrap">
       <h2 class="big" id="contact-h">Let’s talk data</h2>
       <p class="lead">Tell me about your project, or send me a sample of your data. I’m open to opportunities worldwide.</p>
@@ -70,8 +70,8 @@ function mainPage(name) {
   let page = [...SHARED, ...PAGES[name]].reduce((text, [pattern, replacement]) => swap(text, pattern, replacement), read(ROOT, name));
   // The SQL opens on this site instead of GitHub
   for (const { folder, file } of SQL_PAGES) page = page.replace(new RegExp(`href="https://github[^"]*${file}" target="_blank" rel="noopener"`, 'g'), `href="projects/${folder}/index.html"`);
-  // Every service is requested on Upwork
-  return page.replace(/href="#contact" data-service="[^"]*">.*?<\/a>/g, MESSAGE.replace(/>.*/, '>Request this on Upwork</a>'));
+  // Every "Get in touch" button leads to Upwork
+  return page.replace(/href="#contact" data-service="[^"]*">.*?<\/a>/g, () => MESSAGE);
 }
 
 function projectPage(page) {
