@@ -83,6 +83,17 @@
     show(location.hash.slice(1));
   }
 
+  // The photo comes down from the top when the front page opens, and each time a visitor scrolls back up to it
+  const figure = document.querySelector('.figure');
+  if (figure) {
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) { figure.classList.remove('land'); figure.classList.add('away'); }
+      else if (entry.intersectionRatio >= 0.35) { figure.classList.remove('away'); figure.classList.add('land'); }
+    }, { threshold: [0, 0.35] });
+    const begin = () => watch.observe(figure.parentElement);
+    figure.querySelector('img').decode().then(begin, begin);
+  }
+
   // Closing picture: scattered points gather into a rising trend line, and part around the pointer
   const trend = document.querySelector('.trend canvas');
   if (trend) {
@@ -187,7 +198,6 @@
       giant.innerHTML = [...word].map(c => `<span aria-hidden="true">${c}</span>`).join('');
       gsap.timeline({ defaults: { ease: 'power4.out' } })
         .from('.giant span', { yPercent: 40, opacity: 0, duration: 0.9, stagger: 0.04 })
-        .from('.figure', { y: 60, opacity: 0, duration: 1 }, 0.25)
         .from('.o1, .o2', { scale: 0.7, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.6)
         .from('.hero .intro, .hero .actions', { opacity: 0, duration: 0.8 }, 0.8);
     }

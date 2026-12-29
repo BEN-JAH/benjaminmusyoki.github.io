@@ -291,6 +291,15 @@ footer p{margin:0}footer div.wrap p:last-child{margin-left:auto}
 @media(max-width:420px){.top{gap:6px;padding-left:12px}.menu{gap:7px;font-size:.92rem}.menu svg{width:21px}.word{padding-left:7px}.top .resume{padding-inline:14px;font-size:.95rem}}
 @media(max-width:350px){.word{position:absolute;clip-path:inset(50%)}}
 @media(prefers-reduced-motion:no-preference){
+  /* The photo comes down from the top. motion.js starts it once the photo has loaded, and again after each
+     trip down the page. If that script never runs, the photo still comes down after three seconds. */
+  .js .figure img{animation:drop 1.25s 3s cubic-bezier(.2,.8,.25,1) both;will-change:translate}
+  .js .figure.land img{animation:land 1.25s cubic-bezier(.2,.8,.25,1) both}
+  .js .figure.away img{animation:none;translate:0 -130%}
+  @keyframes drop{from{translate:0 -130%}to{translate:0 0}}
+  @keyframes land{from{translate:0 -130%}to{translate:0 0}}
+  .figure::before{animation:pop .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes pop{from{scale:.7;opacity:0}to{scale:1;opacity:1}}
   /* The 3D objects sink, then rise again */
   .obj{animation:sink 3.4s ease-in-out infinite alternate}
   .o2{animation-delay:-1.7s}.o3{animation-delay:-.9s}.o4{animation-delay:-2.6s}
