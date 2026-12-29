@@ -62,7 +62,6 @@ html:not(.js) .tree button{background:none;border:0;padding:8px 0}
 @keyframes leaf{from{opacity:0;transform:translateX(-10px)}}
 .js .branches li a{display:flex;align-items:baseline;gap:12px;padding:12px 16px;border-radius:14px;transition:background .2s,color .2s}
 .branches li a:hover{background:var(--raised);color:var(--accent)}
-.tree small{font-size:.95rem;font-weight:500;color:var(--mute)}
 
 .hero{position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden}
 .giant{position:absolute;inset:clamp(84px,12svh,118px) 0 auto;text-align:center;font-size:19.6vw;font-weight:900;font-stretch:88%;text-transform:uppercase;letter-spacing:-.045em;text-indent:-.045em;line-height:.8;white-space:nowrap}
@@ -116,8 +115,8 @@ html:not(.js) .tree button{background:none;border:0;padding:8px 0}
 .offers summary::-webkit-details-marker{display:none}
 .offers h3{font-size:clamp(1.6rem,3.7vw,3.2rem);font-weight:800;font-stretch:90%;letter-spacing:-.03em}
 .offers summary:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
-.price{flex:none;font-weight:800;font-size:clamp(1.05rem,1.7vw,1.4rem);border:2px solid var(--ink);border-radius:999px;padding:8px 20px;transition:background .2s,color .2s}
-.offers [open] .price{background:var(--ink);color:var(--bone)}
+.sign{flex:none;width:clamp(24px,2.4vw,34px);aspect-ratio:1;background:linear-gradient(var(--ink) 0 0) 50%/100% 4px no-repeat,linear-gradient(var(--ink) 0 0) 50%/4px 100% no-repeat}
+.offers [open] .sign{background-size:100% 4px,4px 0}
 .offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 56px;align-items:end;padding-bottom:clamp(26px,3vw,44px)}
 .offer dl{display:grid;gap:14px}
 .offer dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2px 28px}
