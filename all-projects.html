@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>All projects | Benjamin Musyoki</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="All 13 of Benjamin Musyoki’s projects: Power BI dashboards, SQL, Python, automation and free tools.">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="canonical" href="https://benmusyoki.vercel.app/all-projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All projects by Benjamin Musyoki">
+  <meta property="og:description" content="Power BI dashboards, SQL, Python, automation and free tools.">
+  <meta property="og:url" content="https://benmusyoki.vercel.app/all-projects.html">
+  <meta property="og:image" content="https://benmusyoki.vercel.app/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="tree">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 12h4m0 0c4 0 2-7 7-7m-7 7h7m-7 0c4 0 2 7 7 7"/><circle cx="4" cy="12" r="2.6"/><circle cx="19.5" cy="5" r="2.2"/><circle cx="19.5" cy="12" r="2.2"/><circle cx="19.5" cy="19" r="2.2"/></svg>
+    <span>Benjamin Musyoki</span>
+    <span class="word">Menu</span>
+  </button>
+  <a class="resume" href="Benjamin-Musyoki-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+</header>
+
+<!-- The menu. Each button is a branch, and the list after it holds its leaves. motion.js draws the lines. -->
+<nav id="tree" class="tree" aria-label="Main" data-lenis-prevent>
+  <div class="canvas">
+    <svg class="lines" aria-hidden="true"></svg>
+    <a class="root" href="index.html">Benjamin</a>
+    <ul class="branches">
+      <li>
+        <button type="button" aria-expanded="false">Projects</button>
+        <ul>
+          <li><a href="index.html#projects">Best projects</a></li>
+          <li><a href="all-projects.html#dashboards">Dashboards</a></li>
+          <li><a href="all-projects.html#sql">SQL</a></li>
+          <li><a href="all-projects.html#python">Python and automation</a></li>
+          <li><a href="all-projects.html#all">All 13 projects</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false">How I can help</button>
+        <ul>
+          <li><a href="index.html#service-dashboards">Turn your data into a dashboard</a></li>
+          <li><a href="index.html#service-cleaning">Clean and organise messy data</a></li>
+          <li><a href="index.html#service-analysis">Answer a question with data</a></li>
+          <li><a href="index.html#service-ai">Check AI answers for mistakes</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false">Free tools</button>
+        <ul>
+          <li><a href="projects/data-checker/index.html">Check your data</a></li>
+          <li><a href="projects/stock-forecast/index.html">Beat the stock forecast</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false">About me</button>
+        <ul>
+          <li><a href="about.html#about">My story</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="about.html#skills">Skills</a></li>
+          <li><a href="about.html#certificates">Certificates</a></li>
+          <li><a href="Benjamin-Musyoki-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false">Contact</button>
+        <ul>
+          <li><a href="index.html#contact">Send a message</a></li>
+          <li><a href="mailto:benjaminmbithi01@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/benjamin-musyoki-a597a2222/">LinkedIn</a></li>
+          <li><a href="https://github.com/BEN-JAH">GitHub</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap all">
+  <h1 class="big">All projects</h1>
+  <div class="filters" role="group" aria-label="Filter the projects">
+    <button type="button" data-show="all" aria-pressed="true">All</button>
+    <button type="button" data-show="dashboards" aria-pressed="false">Dashboards</button>
+    <button type="button" data-show="sql" aria-pressed="false">SQL</button>
+    <button type="button" data-show="python" aria-pressed="false">Python and automation</button>
+    <button type="button" data-show="tools" aria-pressed="false">Tools to try</button>
+    <span id="count" role="status"></span>
+  </div>
+  <!-- To add a project, copy one <article class="card"> block and edit it. data-kind decides which buttons show it. -->
+  <div class="cards">
+      <article class="card" data-kind="dashboards">
+        <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiNjZhMDY0ZjMtMDJiNC00YzMxLTk0ZTYtMDAyOGMzNTA3MzM2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/tile-road-accidents.webp" width="520" height="325" loading="lazy" alt=""></a>
+        <h2>Road accidents</h2>
+        <p>Casualties compared year on year and split by severity, vehicle, road type, light and location, with filters for weather and road surface.</p>
+        <p class="tools">Power BI, maps, year-on-year measures</p>
+        <p class="links"><a class="go" href="https://app.powerbi.com/view?r=eyJrIjoiNjZhMDY0ZjMtMDJiNC00YzMxLTk0ZTYtMDAyOGMzNTA3MzM2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open the road accidents dashboard</a></p>
+      </article>
+      <article class="card" data-kind="python tools">
+        <a class="shot" href="projects/stock-forecast/index.html" tabindex="-1" aria-hidden="true"><img src="img/stock-forecast.webp" width="1200" height="800" loading="lazy" alt=""></a>
+        <h2>How much should the shop order?</h2>
+        <p>A forecast that suggests how much of each toy to order, tested on 24 weeks it had never seen. Place your own orders and see if you lose less money than the model.</p>
+        <p class="tools">Python, Pandas, Scikit-learn, forecasting</p>
+        <p class="links"><a class="go" href="projects/stock-forecast/index.html">Try to beat the model</a></p>
+      </article>
+      <article class="card" data-kind="dashboards">
+        <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiNzhiMjViNTEtOTZlZS00NmY3LTg2ZDYtZTllMWY3ZTczOTg4IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/tile-sales.webp" width="520" height="325" loading="lazy" alt=""></a>
+        <h2>Toy store sales</h2>
+        <p>Sales by month, store and product category for a toy retailer, with year-to-date growth against the previous year and the best-selling products.</p>
+        <p class="tools">Power BI, data modelling, time comparisons</p>
+        <p class="links"><a class="go" href="https://app.powerbi.com/view?r=eyJrIjoiNzhiMjViNTEtOTZlZS00NmY3LTg2ZDYtZTllMWY3ZTczOTg4IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open the sales dashboard</a></p>
+      </article>
+      <article class="card" data-kind="dashboards">
+        <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiNmYzNDcwZjAtYjk3Ny00YjcxLTgzYTUtN2EzMWE5YmI0NGNmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/tile-hospitality.webp" width="520" height="325" loading="lazy" alt=""></a>
+        <h2>Hotel performance</h2>
+        <p>Revenue, occupancy, daily rate and cancellations across a hotel group’s properties, filtered by city, room type, month and week.</p>
+        <p class="tools">Power BI, hospitality metrics</p>
+        <p class="links"><a class="go" href="https://app.powerbi.com/view?r=eyJrIjoiNmYzNDcwZjAtYjk3Ny00YjcxLTgzYTUtN2EzMWE5YmI0NGNmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open the hotel dashboard</a></p>
+      </article>
+      <article class="card" data-kind="dashboards">
+        <a class="shot" href="img/bank-loan.webp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/tile-bank-loan.webp" width="520" height="325" loading="lazy" alt=""></a>
+        <h2>Bank loan report</h2>
+        <p>An overview of 38,600 loan applications: amounts funded and received, interest rates and debt-to-income, broken down by month, state, purpose and term.</p>
+        <p class="tools">Power BI, KPI cards, maps</p>
+        <p class="links"><a class="go" href="img/bank-loan.webp" target="_blank" rel="noopener">See the full-size report</a></p>
+      </article>
+      <article class="card" data-kind="tools">
+        <a class="shot" href="projects/data-checker/index.html" tabindex="-1" aria-hidden="true"><img src="img/data-checker.webp" width="1200" height="740" loading="lazy" alt=""></a>
+        <h2>Can you trust your data?</h2>
+        <p>A free tool that checks a CSV file for repeated rows, blanks, misleading averages, half-finished months and mixed spellings. The file never leaves your browser.</p>
+        <p class="tools">JavaScript, data quality checks</p>
+        <p class="links"><a class="go" href="projects/data-checker/index.html">Open the data checker</a></p>
+      </article>
+      <article class="card" data-kind="sql">
+        <a class="shot" href="https://github.com/BEN-JAH/sql-data-projects/blob/main/covid-19-analysis/covid-19-analysis.sql" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/tile-covid.webp" width="520" height="325" loading="lazy" alt=""></a>
+        <h2>How far did COVID&#8209;19 vaccination reach?</h2>
+        <p>Global cases, deaths and vaccinations compared with population by country, including Kenya.</p>
+        <p class="tools">SQL Server, joins, window functions, CTEs, temp tables, views</p>
+        <details class="extra"><summary>More about this project</summary>
+          <p>The main query joins two tables and keeps a running total of vaccinations for each country, so coverage can be followed day by day as a share of the population. The result is saved as a view, ready for a dashboard.</p>
+          <p>The chart applies that query to vaccination records from Google’s COVID-19 Open Data, up to 4 September 2022. Doses given per 100 people: United States 184, India 155, South Africa 63, Kenya 39.</p>
+          <p>Inspired by <a href="https://www.youtube.com/@AlexTheAnalyst">Alex The Analyst</a>, whose tutorials follow this dataset. His videos encouraged me throughout my journey into data analysis.</p>
+        </details>
+        <p class="links"><a class="go" href="https://github.com/BEN-JAH/sql-data-projects/blob/main/covid-19-analysis/covid-19-analysis.sql" target="_blank" rel="noopener">View the COVID-19 SQL</a></p>
+      </article>
+      <article class="card" data-kind="sql">
+        <ul class="flow" aria-hidden="true"><li>Mixed dates</li><li>Missing addresses</li><li>Repeated sales</li><li>Clean, usable records</li></ul>
+        <h2>Making Nashville housing records usable</h2>
+        <p>Raw property sales data arrives with gaps, mixed formats and repeats. I cleaned it step by step in SQL Server.</p>
+        <p class="tools">SQL Server, self joins, string functions, duplicate checks</p>
+        <details class="extra"><summary>More about this project</summary>
+          <table>
+            <thead><tr><th scope="col">Problem in the data</th><th scope="col">What I did</th></tr></thead>
+            <tbody>
+              <tr><td>Dates carrying unneeded times</td><td>Converted to plain dates</td></tr>
+              <tr><td>Missing property addresses</td><td>Filled from the same parcel ID</td></tr>
+              <tr><td>Owner address in one column</td><td>Split into street, city, state</td></tr>
+              <tr><td>Y, N, Yes and No all in use</td><td>Changed to Yes and No only</td></tr>
+              <tr><td>Repeated sales records</td><td>Flagged with ROW_NUMBER</td></tr>
+            </tbody>
+          </table>
+          <p>Inspired by <a href="https://www.youtube.com/@AlexTheAnalyst">Alex The Analyst</a> and his SQL data cleaning tutorial.</p>
+        </details>
+        <p class="links"><a class="go" href="https://github.com/BEN-JAH/sql-data-projects/blob/main/nashville-housing-cleaning/nashville-housing-cleaning.sql" target="_blank" rel="noopener">View the housing SQL</a></p>
+      </article>
+      <article class="card" data-kind="dashboards">
+        <a class="shot" href="img/customer-and-sales-report.webp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/customer-and-sales-report.webp" width="1522" height="880" loading="lazy" alt=""></a>
+        <h2>Who buys, and how much?</h2>
+        <p>A one-page report on customers and sales, built on Microsoft’s AdventureWorks sample database.</p>
+        <p class="tools">Power BI, data modelling, charts, KPI cards and gauges</p>
+        <details class="extra"><summary>More about this project</summary>
+          <p>It compares order quantities by customer and product, shows each customer’s share of the total due, and tracks where unit price discounts are given. These are the three sales tables behind it.</p>
+          <div class="model" role="img" aria-label="Data model: the customer table links to order headers, which link to order details">
+            <div><strong>Customer</strong><span>CustomerID</span><span>CompanyName</span></div>
+            <div><strong>Order header</strong><span>CustomerID</span><span>SalesOrderID</span><span>TotalDue</span></div>
+            <div><strong>Order detail</strong><span>SalesOrderID</span><span>ProductID</span><span>OrderQty</span><span>UnitPrice</span><span>UnitPriceDiscount</span><span>LineTotal</span></div>
+          </div>
+        </details>
+        <p class="links"><a class="go" href="img/customer-and-sales-report.webp" target="_blank" rel="noopener">See the full-size report</a> <a class="go" href="https://github.com/BEN-JAH/customer-and-sales-report">View the Power BI file</a></p>
+      </article>
+      <article class="card" data-kind="python">
+        <a class="shot" href="projects/amazon-sunglasses/index.html" tabindex="-1" aria-hidden="true"><img src="img/tile-sunglasses.webp" width="520" height="325" loading="lazy" alt=""></a>
+        <h2>Amazon sunglasses</h2>
+        <p>Exploratory analysis of Amazon’s best-selling sunglasses, showing how brands, prices, ratings and review counts relate.</p>
+        <p class="tools">Python, Pandas, Matplotlib</p>
+        <p class="links"><a class="go" href="projects/amazon-sunglasses/index.html">Open the sunglasses notebook</a></p>
+      </article>
+      <article class="card" data-kind="python">
+        <a class="shot" href="projects/github-topics/index.html" tabindex="-1" aria-hidden="true"><img src="img/tile-github-topics.webp" width="520" height="325" loading="lazy" alt=""></a>
+        <h2>GitHub top topics</h2>
+        <p>A scraper that lists GitHub’s featured topics, then collects the top repositories in a topic with their owners and star counts.</p>
+        <p class="tools">Python, BeautifulSoup, Requests</p>
+        <p class="links"><a class="go" href="projects/github-topics/index.html">Open the GitHub topics scraper</a></p>
+      </article>
+      <article class="card" data-kind="python">
+        <a class="shot" href="projects/book-scraper/index.html" tabindex="-1" aria-hidden="true"><img src="img/tile-books.webp" width="520" height="325" loading="lazy" alt=""></a>
+        <h2>Book scraper</h2>
+        <p>A Scrapy spider that collected 1,000 books from a practice site and turned prices, stock and star ratings into numbers. Built with the help of <a href="https://scrapeops.io/python-scrapy-playbook/freecodecamp-beginner-course">freeCodeCamp’s Scrapy course</a>.</p>
+        <p class="tools">Python, Scrapy</p>
+        <p class="links"><a class="go" href="projects/book-scraper/index.html">Open the book scraper</a></p>
+      </article>
+      <article class="card" data-kind="python">
+        <ol class="flow" aria-label="Stages of the script"><li>Switch prices to US dollars</li><li>Pick New York and the dates</li><li>Set 20 guests and 2 rooms</li><li>Run the search</li></ol>
+        <h2>Browser automation</h2>
+        <p>A script that drives a travel site on its own: it changes the currency, picks a destination and dates, sets the number of guests and rooms, and runs the search.</p>
+        <p class="tools">Java, Selenium WebDriver</p>
+        <p class="links"><a class="go" href="projects/browser-automation/index.html">Open the Selenium script</a></p>
+      </article>
+  </div>
+  <p class="more"><a class="btn hot" href="index.html#services">See how I can help</a> <a class="btn ghost" href="https://github.com/BEN-JAH">Visit my GitHub profile</a></p>
+</main>
+
+<footer>
+  <div class="trend">
+    <p class="wrap">From scattered data to a clear answer.</p>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="wrap">
+    <p>© 2026 Benjamin Musyoki</p>
+    <p>Updated December 2026</p>
+    <p><a href="Benjamin-Musyoki-Resume.pdf" download>Download my resume</a></p>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

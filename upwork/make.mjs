@@ -39,28 +39,39 @@ function swap(text, pattern, replacement = '') {
   return text.replace(new RegExp(pattern.source, 's'), () => replacement);
 }
 
-function home() {
-  const edits = [
-    [/  <link rel="canonical"[^\n]*\n/, '  <meta name="robots" content="noindex">\n'],
-    [/  <meta property="og:url"[^\n]*\n/],
-    [/  <meta property="og:image"[^\n]*\n/],
+// Edits that every page with the tree menu needs
+const SHARED = [
+  [/  <link rel="canonical"[^\n]*\n/, '  <meta name="robots" content="noindex">\n'],
+  [/  <meta property="og:url"[^\n]*\n/],
+  [/  <meta property="og:image"[^\n]*\n/],
+  [/<a class="resume" href="Benjamin.*?<\/a>/, `<a class="resume" ${MESSAGE.replace(/>.*/, '>Hire me</a>')}`],
+  [/ *<li><a href="Benjamin[^\n]*\n/],
+  [/<button type="button" aria-expanded="false">Contact<\/button>\s*<ul>.*?<\/ul>/,
+    `<button type="button" aria-expanded="false">Hire me</button>\n        <ul>\n          <li><a ${MESSAGE}</li>\n        </ul>`],
+  [/<p><a href="Benjamin[^\n]*<\/p>/, `<p><a ${MESSAGE}</p>`],
+];
+const PAGES = {
+  'index.html': [
     [/Projects, experience and contact details\./, 'Projects, experience and certificates.'],
-    [/<a href="#contact">Contact<\/a>/, '<a href="#contact">Hire me</a>'],
-    [/<a class="resume" href="Benjamin.*?<\/a>/, `<a class="resume" ${MESSAGE}`],
-    [/<a class="btn ghost" href="Benjamin.*?<\/a>/, `<a class="btn ghost" ${MESSAGE}`],
-    [/<a class="btn" href="[^"]*covid-19-analysis\.sql">/, '<a class="btn" href="projects/covid-19-sql/index.html">'],
-    [/<a class="btn" href="[^"]*nashville-housing-cleaning\.sql">/, '<a class="btn" href="projects/nashville-housing-sql/index.html">'],
-    [/<a class="btn" href="[^"]*customer-and-sales-report">.*?<\/a>/,
-      '<a class="btn" href="img/customer-and-sales-report.webp" target="_blank" rel="noopener">See the full-size report</a>'],
-    [/      <p class="more">.*?<\/p>\n/],
     [/<div class="wrap contact-grid">.*?<\/form>\s*<\/div>/, `<div class="wrap">
       <h2 class="big" id="contact-h">Let’s talk data</h2>
       <p class="lead">Tell me about your project, or send me a sample of your data. I’m open to opportunities worldwide.</p>
       <p><a class="btn hot" ${MESSAGE}</p>
     </div>`],
-    [/<p><a href="Benjamin[^\n]*<\/p>/, `<p><a ${MESSAGE}</p>`],
-  ];
-  return edits.reduce((page, [pattern, replacement]) => swap(page, pattern, replacement), read(ROOT, 'index.html'));
+  ],
+  'about.html': [],
+  'all-projects.html': [
+    [/ <a class="go" href="[^"]*customer-and-sales-report"[^>]*>.*?<\/a>/],
+    [/ <a class="btn ghost" href="https:\/\/github\.com\/BEN-JAH">.*?<\/a>/],
+  ],
+};
+
+function mainPage(name) {
+  let page = [...SHARED, ...PAGES[name]].reduce((text, [pattern, replacement]) => swap(text, pattern, replacement), read(ROOT, name));
+  // The SQL opens on this site instead of GitHub
+  for (const { folder, file } of SQL_PAGES) page = page.replace(new RegExp(`href="https://github[^"]*${file}" target="_blank" rel="noopener"`, 'g'), `href="projects/${folder}/index.html"`);
+  // Every "Get in touch" button leads to Upwork
+  return page.replace(/href="#contact" data-service="[^"]*">.*?<\/a>/g, () => MESSAGE);
 }
 
 function projectPage(page) {
@@ -100,7 +111,7 @@ function sqlPage({ file, title, lead, tools }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="name" href="../../index.html">Benjamin Musyoki</a>
-  <nav aria-label="Main"><a class="resume" href="../../index.html#sql">All projects</a></nav>
+  <nav aria-label="Main"><a class="resume" href="../../all-projects.html">All projects</a></nav>
 </header>
 <main id="main" class="wrap">
   <h1>${title}</h1>
@@ -165,8 +176,7 @@ fs.rmSync(path.join(OUT, 'projects', 'README.md'));
 fs.rmSync(path.join(OUT, 'img', 'share.png'));
 fs.rmSync(path.join(OUT, 'projects', 'data-checker', 'share.png'));
 for (const item of ['share.png', 'README.md', 'images', 'data']) fs.rmSync(path.join(OUT, 'projects', 'stock-forecast', item), { recursive: true, force: true });
-fs.copyFileSync(path.join(HERE, 'customer-and-sales-report.webp'), path.join(OUT, 'img', 'customer-and-sales-report.webp'));
-fs.writeFileSync(path.join(OUT, 'index.html'), home());
+for (const name of Object.keys(PAGES)) fs.writeFileSync(path.join(OUT, name), mainPage(name));
 for (const folder of fs.readdirSync(path.join(OUT, 'projects'))) {
   const file = path.join(OUT, 'projects', folder, 'index.html');
   fs.writeFileSync(file, projectPage(read(file)));
