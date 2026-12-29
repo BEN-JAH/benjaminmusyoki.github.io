@@ -1,0 +1,40 @@
+{
+  "records": 828098,
+  "weeks": 91,
+  "firstDay": "2022-01-02",
+  "method": "Smoothing 0.5",
+  "leftoverLoss": 0.25,
+  "testStart": 67,
+  "chosenOn": {
+    "Same as last week": 0.2279806987356024,
+    "Average of the last four weeks": 0.21338686910179835,
+    "Linear regression": 0.22989260834022476,
+    "Random forest": 0.2173516597281287,
+    "Gradient boosting": 0.21177921985600348,
+    "Smoothing 0.3": 0.2118189437694976,
+    "Smoothing 0.4": 0.20414548696129411,
+    "Smoothing 0.5": 0.20178082019507446,
+    "Smoothing 0.6": 0.20220100244198336,
+    "Smoothing 0.7": 0.20520993943028895
+  },
+  "testedOn": {
+    "Same as last week": 0.19523912841335275,
+    "Average of the last four weeks": 0.1689830455940241,
+    "Linear regression": 0.1604605572132967,
+    "Random forest": 0.16387884037548725,
+    "Gradient boosting": 0.1565513938850301,
+    "Smoothing 0.3": 0.16187482324046296,
+    "Smoothing 0.4": 0.15950838564860365,
+    "Smoothing 0.5": 0.1603563751869489,
+    "Smoothing 0.6": 0.1630232190219574,
+    "Smoothing 0.7": 0.1677004460363473
+  },
+  "moneyLost": {
+    "model": 138683.28250000003,
+    "simple": 146445.8075,
+    "forecast": 143404.4622444724
+  },
+  "insideRange": 0.8522167487684729,
+  "forecastsTested": 203,
+  "closerThanSimple": 0.5024630541871922
+}
