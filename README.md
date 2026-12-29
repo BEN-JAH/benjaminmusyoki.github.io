@@ -9,6 +9,7 @@ A static site with no build step. Open `index.html`, or run `python3 -m http.ser
 - `projects/`: Python and automation work. Each folder holds the code and the `index.html` page that shows it.
 - `certificates/`: certificates that open from the page
 - `Benjamin-Musyoki-Resume.pdf`: the resume behind the Resume buttons
+- `upwork/`: builds the version linked from Upwork, which leaves out contact details because Upwork does not allow them. It is made from the main site on every change, so only edit the main site.
 
 ## Third-party files
 
