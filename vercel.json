@@ -4,7 +4,7 @@
     { "source": "/data-checker", "destination": "/projects/data-checker/index.html", "permanent": false },
     { "source": "/stock-forecast", "destination": "/projects/stock-forecast/index.html", "permanent": false },
     { "source": "/projects", "destination": "/all-projects.html", "permanent": false },
-    { "source": "/services", "destination": "/index.html#services", "permanent": false },
+    { "source": "/services", "destination": "/index.html#skills", "permanent": false },
     { "source": "/about", "destination": "/about.html", "permanent": false }
   ]
 }

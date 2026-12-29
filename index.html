@@ -21,6 +21,9 @@
     // Sections that moved to their own pages: links shared before still work
     const moved = location.hash.match(/^#(?:(certificates)|dashboards|sql|python)$/);
     if (moved) location.replace((moved[1] ? 'about.html' : 'all-projects.html') + location.hash);
+    // "How I can help" is now part of "What I do"
+    const old = { '#services': '#skills', '#service-dashboards': '#skill-analysis', '#service-cleaning': '#skill-quality', '#service-analysis': '#skill-analysis', '#service-ai': '#skill-ai' }[location.hash];
+    if (old) history.replaceState(null, '', old);
   </script>
 </head>
 <body>
@@ -52,12 +55,14 @@
         </ul>
       </li>
       <li>
-        <button type="button" aria-expanded="false">How I can help</button>
+        <button type="button" aria-expanded="false">What I do</button>
         <ul>
-          <li><a href="#service-dashboards">Turn your data into a dashboard</a></li>
-          <li><a href="#service-cleaning">Clean and organise messy data</a></li>
-          <li><a href="#service-analysis">Answer a question with data</a></li>
-          <li><a href="#service-ai">Check AI answers for mistakes</a></li>
+          <li><a href="#skill-analysis">Data analysis</a></li>
+          <li><a href="#skill-ai">AI training and evaluation</a></li>
+          <li><a href="#skill-statistics">Statistics and machine learning</a></li>
+          <li><a href="#skill-quality">Data quality</a></li>
+          <li><a href="#skill-research">Research and writing</a></li>
+          <li><a href="#skill-records">Records and administration</a></li>
         </ul>
       </li>
       <li>
@@ -72,7 +77,6 @@
         <ul>
           <li><a href="about.html#about">My story</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">What I do</a></li>
           <li><a href="about.html#certificates">Certificates</a></li>
           <li><a href="Benjamin-Musyoki-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
@@ -102,7 +106,7 @@
     <p class="intro">I’m Benjamin Musyoki, a data analyst and AI evaluation specialist. I find what the data says, and check that it’s true.</p>
     <p class="actions">
       <a class="btn hot" href="#projects">See my work</a>
-      <a class="btn ghost" href="#services">How I can help</a>
+      <a class="btn ghost" href="#skills">What I do</a>
     </p>
   </section>
 
@@ -144,12 +148,12 @@
     </div>
   </section>
 
-  <section id="skills" class="sheet bone skills" aria-labelledby="skills-h">
+  <section id="skills" class="sheet white" aria-labelledby="skills-h">
     <div class="wrap">
       <h2 class="big" id="skills-h">What I do</h2>
       <ul class="can">
         <li>
-          <details name="skill">
+          <details name="skill" id="skill-analysis">
             <summary><h3>Data analysis</h3><p>Exploratory analysis, trend and anomaly detection, KPI tracking, forecasting and management reporting</p><span class="sign" aria-hidden="true"></span></summary>
             <dl class="breakdown">
               <div><dt>Exploratory analysis</dt><dd>I look for patterns before drawing conclusions, as in my <a href="projects/amazon-sunglasses/index.html">Amazon sunglasses</a> project.</dd></div>
@@ -157,10 +161,11 @@
               <div><dt>Forecasting</dt><dd>My <a href="projects/stock-forecast/index.html">stock forecast</a> suggests how much a toy shop should order.</dd></div>
               <div><dt>Management reporting</dt><dd>I have prepared monitoring and evaluation reports, risk reports and operational summaries.</dd></div>
             </dl>
+            <a class="btn" href="#contact" data-service="Data analysis">Get in touch</a>
           </details>
         </li>
         <li>
-          <details name="skill">
+          <details name="skill" id="skill-ai">
             <summary><h3>AI training and evaluation</h3><p>LLM evaluation, RLHF preference ranking, rubric-based grading, prompt writing, red-teaming, hallucination detection and data annotation</p><span class="sign" aria-hidden="true"></span></summary>
             <dl class="breakdown">
               <div><dt>Response evaluation</dt><dd>I have checked more than 2,000 AI responses for accuracy, logic and following instructions.</dd></div>
@@ -168,20 +173,22 @@
               <div><dt>Adversarial prompts</dt><dd>I write prompts that test the limits of a model’s reasoning and expose where it fails.</dd></div>
               <div><dt>Hallucination detection</dt><dd>I check claims against reliable sources and explain each error I find.</dd></div>
             </dl>
+            <a class="btn" href="#contact" data-service="AI training and evaluation">Get in touch</a>
           </details>
         </li>
         <li>
-          <details name="skill">
+          <details name="skill" id="skill-statistics">
             <summary><h3>Statistics and machine learning</h3><p>Regression, classification, clustering, predictive modelling and model evaluation</p><span class="sign" aria-hidden="true"></span></summary>
             <dl class="breakdown">
               <div><dt>Regression, classification and clustering</dt><dd>I use them to support forecasting and risk assessment.</dd></div>
               <div><dt>Model evaluation</dt><dd>I tested my <a href="projects/stock-forecast/index.html">stock forecast</a> on 24 weeks of sales it had never seen.</dd></div>
               <div><dt>Training</dt><dd>I have a degree in Applied Statistics with Computing, and four months of data science and AI training.</dd></div>
             </dl>
+            <a class="btn" href="#contact" data-service="Statistics and machine learning">Get in touch</a>
           </details>
         </li>
         <li>
-          <details name="skill">
+          <details name="skill" id="skill-quality">
             <summary><h3>Data quality</h3><p>Cleaning, validation, reconciliation, dataset auditing, quality control and root cause analysis</p><span class="sign" aria-hidden="true"></span></summary>
             <dl class="breakdown">
               <div><dt>Cleaning</dt><dd>I fixed dates, filled in missing addresses and flagged repeated sales in the <a href="all-projects.html#sql">Nashville housing</a> records.</dd></div>
@@ -189,26 +196,29 @@
               <div><dt>Auditing</dt><dd>I maintained 99.5% output accuracy in enterprise data auditing.</dd></div>
               <div><dt>Quality checks</dt><dd>My free <a href="projects/data-checker/index.html">data checker</a> finds repeated rows, blanks and misleading averages.</dd></div>
             </dl>
+            <a class="btn" href="#contact" data-service="Data quality">Get in touch</a>
           </details>
         </li>
         <li>
-          <details name="skill">
+          <details name="skill" id="skill-research">
             <summary><h3>Research and writing</h3><p>Fact-checking, source verification, technical writing, copyediting and structured feedback</p><span class="sign" aria-hidden="true"></span></summary>
             <dl class="breakdown">
               <div><dt>Fact-checking</dt><dd>I verify claims against reliable sources and note where the evidence is missing.</dd></div>
               <div><dt>Structured feedback</dt><dd>I explain every rating clearly in writing, so others can act on it.</dd></div>
               <div><dt>Technical writing</dt><dd>I document methods and workflows so the work can be followed, checked and repeated.</dd></div>
             </dl>
+            <a class="btn" href="#contact" data-service="Research and writing">Get in touch</a>
           </details>
         </li>
         <li>
-          <details name="skill">
+          <details name="skill" id="skill-records">
             <summary><h3>Records and administration</h3><p>Data entry, digital records, MIS platforms, compliance documentation and file organisation</p><span class="sign" aria-hidden="true"></span></summary>
             <dl class="breakdown">
               <div><dt>Digital records</dt><dd>I digitised and organised bursary records, project proposals and administrative documents.</dd></div>
               <div><dt>MIS and compliance</dt><dd>I kept operational data, project records and compliance documents up to date in the Management Information System.</dd></div>
               <div><dt>Shared templates</dt><dd>I worked with staff to standardise how data is collected.</dd></div>
             </dl>
+            <a class="btn" href="#contact" data-service="Records and administration">Get in touch</a>
           </details>
         </li>
       </ul>
@@ -217,59 +227,6 @@
         <div><dt>Spreadsheets and visualisation</dt><dd>Microsoft Excel, Google Sheets, Power BI</dd></div>
         <div><dt>Collaboration and AI</dt><dd>JIRA, Confluence, Markdown, generative AI tools, annotation platforms</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section id="services" class="sheet bone services" aria-labelledby="services-h">
-    <div class="wrap">
-      <h2 class="big" id="services-h">How I can help</h2>
-      <p class="lead">Here are four things I can help you with. Pick one to see how.</p>
-      <div class="offers">
-        <details name="service" id="service-dashboards" open>
-          <summary><h3>Turn your data into a dashboard</h3><span class="sign" aria-hidden="true"></span></summary>
-          <div class="offer">
-            <dl>
-              <div><dt>How I can help</dt><dd>I can build you a Power BI or Excel dashboard from your data, with the main numbers first and filters to explore the rest.</dd></div>
-              <div><dt>How long it takes</dt><dd>It depends on the scope and urgency of your project. We agree on a deadline before I start.</dd></div>
-              <div><dt>What I’ve done</dt><dd>I have <a href="all-projects.html#dashboards">three live dashboards</a> you can open and try.</dd></div>
-            </dl>
-            <a class="btn hot" href="#contact" data-service="Turn your data into a dashboard">Get in touch</a>
-          </div>
-        </details>
-        <details name="service" id="service-cleaning">
-          <summary><h3>Clean and organise messy data</h3><span class="sign" aria-hidden="true"></span></summary>
-          <div class="offer">
-            <dl>
-              <div><dt>How I can help</dt><dd>I can make messy files tidy, checked and consistent, or type records into a spreadsheet, and note what I changed.</dd></div>
-              <div><dt>How long it takes</dt><dd>It depends on the scope and urgency of your project. We agree on a deadline before I start.</dd></div>
-              <div><dt>What I’ve done</dt><dd>I digitised bursary and project records at NG-CDF Kangundo, and cleaned a <a href="all-projects.html#sql">Nashville housing dataset</a> step by step.</dd></div>
-            </dl>
-            <a class="btn hot" href="#contact" data-service="Clean and organise messy data">Get in touch</a>
-          </div>
-        </details>
-        <details name="service" id="service-analysis">
-          <summary><h3>Answer a question with data</h3><span class="sign" aria-hidden="true"></span></summary>
-          <div class="offer">
-            <dl>
-              <div><dt>How I can help</dt><dd>I can look into your question and explain the answer with charts and a short summary in plain words.</dd></div>
-              <div><dt>How long it takes</dt><dd>It depends on the scope and urgency of your project. We agree on a deadline before I start.</dd></div>
-              <div><dt>What I’ve done</dt><dd>I have a degree in applied statistics, and projects on <a href="all-projects.html#sql">COVID-19 vaccination</a> and <a href="projects/amazon-sunglasses/index.html">Amazon sunglasses</a>.</dd></div>
-            </dl>
-            <a class="btn hot" href="#contact" data-service="Answer a question with data">Get in touch</a>
-          </div>
-        </details>
-        <details name="service" id="service-ai">
-          <summary><h3>Check AI answers for mistakes</h3><span class="sign" aria-hidden="true"></span></summary>
-          <div class="offer">
-            <dl>
-              <div><dt>How I can help</dt><dd>I can check AI-written content for wrong facts and weak logic, and explain each problem I find.</dd></div>
-              <div><dt>How long it takes</dt><dd>It depends on the scope and urgency of your project. We agree on a deadline before I start.</dd></div>
-              <div><dt>What I’ve done</dt><dd>I have evaluated more than 2,000 AI responses, with a written reason for each rating.</dd></div>
-            </dl>
-            <a class="btn hot" href="#contact" data-service="Check AI answers for mistakes">Get in touch</a>
-          </div>
-        </details>
-      </div>
     </div>
   </section>
 
@@ -344,13 +301,15 @@
         <input id="name" name="name" type="text" autocomplete="name" required>
         <label for="email">Your email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
-        <label for="service">How can I help?</label>
+        <label for="service">What is it about?</label>
         <select id="service" name="service">
           <option>A job or role</option>
-          <option>Turn your data into a dashboard</option>
-          <option>Clean and organise messy data</option>
-          <option>Answer a question with data</option>
-          <option>Check AI answers for mistakes</option>
+          <option>Data analysis</option>
+          <option>AI training and evaluation</option>
+          <option>Statistics and machine learning</option>
+          <option>Data quality</option>
+          <option>Research and writing</option>
+          <option>Records and administration</option>
           <option>Something else</option>
         </select>
         <label for="message">Message</label>
