@@ -64,6 +64,7 @@ function home() {
 }
 
 function projectPage(page) {
+  page = page.replace(/  <(?:link rel="canonical"|meta property="og:(?:url|image)")[^\n]*\n/g, '');
   page = swap(page, /  <link rel="icon"/, '  <meta name="robots" content="noindex">\n  <link rel="icon"');
   page = swap(page, /    <p><a href="\.\.\/\.\.\/index\.html#contact">.*?<\/p>\n/);
   return swap(page, /<p><a href="https:\/\/github\.com\/BEN-JAH">.*?<\/p>/, `<p><a ${MESSAGE}</p>`);
@@ -161,6 +162,7 @@ for (const item of ['img', 'fonts', 'vendor', 'certificates', 'projects', 'style
 }
 fs.rmSync(path.join(OUT, 'projects', 'README.md'));
 fs.rmSync(path.join(OUT, 'img', 'share.png'));
+fs.rmSync(path.join(OUT, 'projects', 'data-checker', 'share.png'));
 fs.copyFileSync(path.join(HERE, 'customer-and-sales-report.webp'), path.join(OUT, 'img', 'customer-and-sales-report.webp'));
 fs.writeFileSync(path.join(OUT, 'index.html'), home());
 for (const folder of fs.readdirSync(path.join(OUT, 'projects'))) {

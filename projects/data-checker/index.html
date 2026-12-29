@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data checker | Benjamin Musyoki</title>
+  <meta name="description" content="Check a CSV file for repeated rows, blanks, misleading averages and half-finished months. It runs in your browser, so your file is never uploaded.">
+  <meta name="theme-color" content="#0d0d0d">
+  <!-- Stops this page from sending anything anywhere, so a visitor's file cannot leave their browser -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+  <link rel="canonical" href="https://benmusyoki.vercel.app/projects/data-checker/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can you trust your data? Check it in seconds">
+  <meta property="og:description" content="Drop in a CSV file to find repeated rows, blanks, misleading averages and half-finished months. Your file is never uploaded.">
+  <meta property="og:url" content="https://benmusyoki.vercel.app/projects/data-checker/index.html">
+  <meta property="og:image" content="https://benmusyoki.vercel.app/projects/data-checker/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="checker.css">
+</head>
+<body class="page checker">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../../index.html">Benjamin Musyoki</a>
+  <nav aria-label="Main"><a class="resume" href="../../index.html#python">All projects</a></nav>
+</header>
+<main id="main" class="wrap">
+  <h1>Data checker</h1>
+  <p class="lead">A dashboard can look perfect and still be wrong. Check the data behind it for repeated rows, blanks, misleading averages and half-finished months.</p>
+
+  <section class="drop" id="drop" aria-labelledby="drop-h">
+    <h2 id="drop-h">Drop a CSV file here</h2>
+    <div class="actions">
+      <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values">
+      <label class="btn hot" for="file">Choose a file</label>
+      <button class="btn ghost" id="sample" type="button">Try it with sample data</button>
+    </div>
+    <p>Your file stays on your device. The check runs in your browser, and nothing is uploaded or saved.</p>
+  </section>
+  <p id="message" role="status"></p>
+
+  <section id="results" aria-labelledby="verdict" hidden>
+    <h2 id="verdict" tabindex="-1"></h2>
+    <p id="size"></p>
+    <div id="look"></div>
+    <ul class="fine" id="fine"></ul>
+    <p class="again"><button class="btn ghost" id="copy" type="button">Copy the results</button></p>
+  </section>
+
+  <h2>Two checks only you can do</h2>
+  <div class="yours">
+    <div><h3>Count rows around every join</h3><p>Note the number of rows before and after you combine two tables. If 1,000 orders become 1,150, some were duplicated.</p></div>
+    <div><h3>Trace one number to its source</h3><p>Pick one figure from the finished report and recalculate it by hand. If it doesn’t match, stop and find out why.</p></div>
+  </div>
+
+  <h2>How it decides</h2>
+  <ul>
+    <li>A repeated row matches another row in every column.</li>
+    <li>Empty cells count as blank, and so do entries such as N/A, null and a lone dash.</li>
+    <li>An average is flagged when it is at least 20% away from the median.</li>
+    <li>A month is flagged when its dates begin late or stop early, compared with how often the file usually has a row.</li>
+    <li>IDs, codes and years are left out of the averages.</li>
+  </ul>
+  <p>These are starting points. A flag means the data is worth a look, and it may turn out to be correct.</p>
+
+  <section class="hire" aria-labelledby="hire-h">
+    <h2 id="hire-h">Need someone to look deeper?</h2>
+    <p>I’m Benjamin, a data analyst and AI evaluation specialist. I clean, check and explain data with SQL, Python, Excel and Power BI.</p>
+    <p class="files"><a class="btn" href="../../index.html#contact">Work with me</a> <a class="btn ghost" href="../../index.html#projects">See my projects</a></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Benjamin Musyoki</p>
+    <p><a href="../../index.html#contact">Contact me</a></p>
+    <p><a href="https://github.com/BEN-JAH">Visit my GitHub profile</a></p>
+  </div>
+</footer>
+<script src="checks.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
