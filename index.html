@@ -19,7 +19,7 @@
   <script>
     document.documentElement.classList.add('js');
     // Sections that moved to their own pages: links shared before still work
-    const moved = location.hash.match(/^#(?:(skills|certificates)|dashboards|sql|python)$/);
+    const moved = location.hash.match(/^#(?:(certificates)|dashboards|sql|python)$/);
     if (moved) location.replace((moved[1] ? 'about.html' : 'all-projects.html') + location.hash);
   </script>
 </head>
@@ -72,7 +72,7 @@
         <ul>
           <li><a href="about.html#about">My story</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="about.html#skills">Skills</a></li>
+          <li><a href="#skills">What I do</a></li>
           <li><a href="about.html#certificates">Certificates</a></li>
           <li><a href="Benjamin-Musyoki-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
@@ -144,7 +144,83 @@
     </div>
   </section>
 
-  <section id="services" class="sheet bone services" aria-labelledby="services-h">
+  <section id="skills" class="sheet bone skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 class="big" id="skills-h">What I do</h2>
+      <ul class="can">
+        <li>
+          <details name="skill">
+            <summary><h3>Data analysis</h3><p>Exploratory analysis, trend and anomaly detection, KPI tracking, forecasting and management reporting</p><span class="sign" aria-hidden="true"></span></summary>
+            <dl class="breakdown">
+              <div><dt>Exploratory analysis</dt><dd>I look for patterns before drawing conclusions, as in my <a href="projects/amazon-sunglasses/index.html">Amazon sunglasses</a> project.</dd></div>
+              <div><dt>KPI tracking</dt><dd>At NG-CDF Kangundo I built Excel tools that track attendance, project completion and use of resources.</dd></div>
+              <div><dt>Forecasting</dt><dd>My <a href="projects/stock-forecast/index.html">stock forecast</a> suggests how much a toy shop should order.</dd></div>
+              <div><dt>Management reporting</dt><dd>I have prepared monitoring and evaluation reports, risk reports and operational summaries.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="skill">
+            <summary><h3>AI training and evaluation</h3><p>LLM evaluation, RLHF preference ranking, rubric-based grading, prompt writing, red-teaming, hallucination detection and data annotation</p><span class="sign" aria-hidden="true"></span></summary>
+            <dl class="breakdown">
+              <div><dt>Response evaluation</dt><dd>I have checked more than 2,000 AI responses for accuracy, logic and following instructions.</dd></div>
+              <div><dt>Preference ranking</dt><dd>I compare answers side by side and give a written reason for each rating.</dd></div>
+              <div><dt>Adversarial prompts</dt><dd>I write prompts that test the limits of a model’s reasoning and expose where it fails.</dd></div>
+              <div><dt>Hallucination detection</dt><dd>I check claims against reliable sources and explain each error I find.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="skill">
+            <summary><h3>Statistics and machine learning</h3><p>Regression, classification, clustering, predictive modelling and model evaluation</p><span class="sign" aria-hidden="true"></span></summary>
+            <dl class="breakdown">
+              <div><dt>Regression, classification and clustering</dt><dd>I use them to support forecasting and risk assessment.</dd></div>
+              <div><dt>Model evaluation</dt><dd>I tested my <a href="projects/stock-forecast/index.html">stock forecast</a> on 24 weeks of sales it had never seen.</dd></div>
+              <div><dt>Training</dt><dd>I have a degree in Applied Statistics with Computing, and four months of data science and AI training.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="skill">
+            <summary><h3>Data quality</h3><p>Cleaning, validation, reconciliation, dataset auditing, quality control and root cause analysis</p><span class="sign" aria-hidden="true"></span></summary>
+            <dl class="breakdown">
+              <div><dt>Cleaning</dt><dd>I fixed dates, filled in missing addresses and flagged repeated sales in the <a href="all-projects.html#sql">Nashville housing</a> records.</dd></div>
+              <div><dt>Validation and reconciliation</dt><dd>I check records for inconsistencies, so reports are built on reliable information.</dd></div>
+              <div><dt>Auditing</dt><dd>I maintained 99.5% output accuracy in enterprise data auditing.</dd></div>
+              <div><dt>Quality checks</dt><dd>My free <a href="projects/data-checker/index.html">data checker</a> finds repeated rows, blanks and misleading averages.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="skill">
+            <summary><h3>Research and writing</h3><p>Fact-checking, source verification, technical writing, copyediting and structured feedback</p><span class="sign" aria-hidden="true"></span></summary>
+            <dl class="breakdown">
+              <div><dt>Fact-checking</dt><dd>I verify claims against reliable sources and note where the evidence is missing.</dd></div>
+              <div><dt>Structured feedback</dt><dd>I explain every rating clearly in writing, so others can act on it.</dd></div>
+              <div><dt>Technical writing</dt><dd>I document methods and workflows so the work can be followed, checked and repeated.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="skill">
+            <summary><h3>Records and administration</h3><p>Data entry, digital records, MIS platforms, compliance documentation and file organisation</p><span class="sign" aria-hidden="true"></span></summary>
+            <dl class="breakdown">
+              <div><dt>Digital records</dt><dd>I digitised and organised bursary records, project proposals and administrative documents.</dd></div>
+              <div><dt>MIS and compliance</dt><dd>I kept operational data, project records and compliance documents up to date in the Management Information System.</dd></div>
+              <div><dt>Shared templates</dt><dd>I worked with staff to standardise how data is collected.</dd></div>
+            </dl>
+          </details>
+        </li>
+      </ul>
+      <dl class="toolset">
+        <div><dt>Programming and databases</dt><dd>Python (Pandas, NumPy, Scikit-learn, Matplotlib), SQL, database design, API integration</dd></div>
+        <div><dt>Spreadsheets and visualisation</dt><dd>Microsoft Excel, Google Sheets, Power BI</dd></div>
+        <div><dt>Collaboration and AI</dt><dd>JIRA, Confluence, Markdown, generative AI tools, annotation platforms</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="services" class="sheet raised services" aria-labelledby="services-h">
     <div class="wrap">
       <h2 class="big" id="services-h">How I can help</h2>
       <p class="lead">Here are four things I can help you with. Pick one to see how.</p>

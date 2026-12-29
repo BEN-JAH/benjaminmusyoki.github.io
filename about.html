@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <title>About | Benjamin Musyoki</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How Benjamin Musyoki works with data, with skills, tools and certificates.">
+  <meta name="description" content="How Benjamin Musyoki works with data, and the certificates behind it.">
   <meta name="theme-color" content="#0d0d0d">
   <link rel="canonical" href="https://benmusyoki.vercel.app/about.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About Benjamin Musyoki">
-  <meta property="og:description" content="Background, skills, tools and certificates.">
+  <meta property="og:description" content="Background and certificates.">
   <meta property="og:url" content="https://benmusyoki.vercel.app/about.html">
   <meta property="og:image" content="https://benmusyoki.vercel.app/img/share.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="style.css">
   <script>
     document.documentElement.classList.add('js');
+    // "What I do" is on the home page
+    if (location.hash === '#skills') location.replace('index.html#skills');
   </script>
 </head>
 <body>
@@ -69,7 +71,7 @@
         <ul>
           <li><a href="about.html#about">My story</a></li>
           <li><a href="index.html#experience">Experience</a></li>
-          <li><a href="about.html#skills">Skills</a></li>
+          <li><a href="index.html#skills">What I do</a></li>
           <li><a href="about.html#certificates">Certificates</a></li>
           <li><a href="Benjamin-Musyoki-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
@@ -99,25 +101,6 @@
       <div><dt>output accuracy maintained in enterprise data auditing</dt><dd>99.5%</dd></div>
       <div><dt>of experience in analysis, AI training and data quality</dt><dd>Nearly 4 years</dd></div>
     </dl>
-  </section>
-
-  <section id="skills" class="sheet bone skills" aria-labelledby="skills-h">
-    <div class="wrap">
-      <h2 class="big" id="skills-h">What I do</h2>
-      <ul class="can">
-        <li><h3>Data analysis</h3><p>Exploratory analysis, trend and anomaly detection, KPI tracking, forecasting and management reporting</p></li>
-        <li><h3>AI training and evaluation</h3><p>LLM evaluation, RLHF preference ranking, rubric-based grading, prompt writing, red-teaming, hallucination detection and data annotation</p></li>
-        <li><h3>Statistics and machine learning</h3><p>Regression, classification, clustering, predictive modelling and model evaluation</p></li>
-        <li><h3>Data quality</h3><p>Cleaning, validation, reconciliation, dataset auditing, quality control and root cause analysis</p></li>
-        <li><h3>Research and writing</h3><p>Fact-checking, source verification, technical writing, copyediting and structured feedback</p></li>
-        <li><h3>Records and administration</h3><p>Data entry, digital records, MIS platforms, compliance documentation and file organisation</p></li>
-      </ul>
-      <dl class="toolset">
-        <div><dt>Programming and databases</dt><dd>Python (Pandas, NumPy, Scikit-learn, Matplotlib), SQL, database design, API integration</dd></div>
-        <div><dt>Spreadsheets and visualisation</dt><dd>Microsoft Excel, Google Sheets, Power BI</dd></div>
-        <div><dt>Collaboration and AI</dt><dd>JIRA, Confluence, Markdown, generative AI tools, annotation platforms</dd></div>
-      </dl>
-    </div>
   </section>
 
   <section id="certificates" class="certificates" aria-labelledby="cert-h">
