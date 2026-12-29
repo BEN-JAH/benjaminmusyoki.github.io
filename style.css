@@ -128,7 +128,10 @@ html:not(.js) .tree button{background:none;border:0;padding:8px 0}
 .offer dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2px 28px}
 .offer dt{font-weight:700}
 .offer dd{max-width:58ch}
-.offer .btn.hot:hover{background:var(--bone)}
+.offer .btn.hot:hover{background:var(--ink);color:var(--bone)}
+/* What I do and How I can help share one light sheet */
+.skills{border-end-start-radius:0;border-end-end-radius:0;padding-bottom:clamp(36px,5vw,75px)}
+.services{border-start-start-radius:0;border-start-end-radius:0;padding-top:clamp(36px,5vw,75px);margin-top:-1px}
 figcaption{margin-top:14px;font-size:.94rem;color:var(--mute)}
 pre{margin:0;padding:clamp(18px,2.2vw,28px);background:#1a1a1a;border-radius:20px;overflow-x:auto;font:400 .84rem/1.75 "JetBrains Mono",ui-monospace,monospace}
 code{font:inherit}
