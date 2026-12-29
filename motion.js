@@ -63,7 +63,7 @@
   addEventListener('click', e => { const a = e.target.closest('a[href^="#service-"]'); if (a) showService(a.hash); }, true);
   addEventListener('hashchange', () => showService(location.hash));
   showService(location.hash)?.scrollIntoView?.();
-  $$('.offers details').forEach(d => d.addEventListener('toggle', refresh));
+  $$('.offers details, .can details').forEach(d => d.addEventListener('toggle', refresh));
   $$('[data-service]').forEach(a => a.addEventListener('click', () => { document.getElementById('service').value = a.dataset.service; }));
 
   // All projects: the buttons filter the cards, and the address remembers the choice
