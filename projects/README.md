@@ -1,6 +1,6 @@
 # Projects
 
-Each project has a page on [my portfolio](https://benjaminmusyoki-github-io.vercel.app/#python).
+Each project has a page on [my portfolio](https://benmusyoki.vercel.app/#python).
 
 | Folder | What it is | Tools |
 | --- | --- | --- |

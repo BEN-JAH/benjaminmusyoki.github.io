@@ -1,6 +1,6 @@
 # Benjamin Musyoki's portfolio
 
-Live at https://benjaminmusyoki-github-io.vercel.app/
+Live at https://benmusyoki.vercel.app/
 
 A static site with no build step. Open `index.html`, or run `python3 -m http.server` in this folder.
 
