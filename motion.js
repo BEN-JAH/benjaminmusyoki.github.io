@@ -1,37 +1,87 @@
 (() => {
   const root = document.documentElement;
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
-  root.classList.add('js');
+  const refresh = () => window.ScrollTrigger && ScrollTrigger.refresh();
 
-  // Phone menu
+  // The tree menu: one branch open at a time, with lines drawn from the root to each branch and leaf
   const button = document.querySelector('.menu');
-  const nav = document.getElementById('nav');
-  const setMenu = open => {
-    nav.classList.toggle('open', open);
-    button.setAttribute('aria-expanded', open);
-    button.textContent = open ? 'Close' : 'Menu';
-  };
-  button.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); button.focus(); }
-  });
+  const tree = document.getElementById('tree');
+  const canvas = tree.querySelector('.canvas');
+  const lines = tree.querySelector('.lines');
+  const branches = $$('.branches > li');
+  const wide = matchMedia('(min-width: 821px)');
 
-  // Colour the menu item for the section on screen
-  const sections = $$('main > section');
-  const mark = () => {
-    const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
-    const here = atEnd ? sections.at(-1) : sections.filter(s => s.getBoundingClientRect().top <= innerHeight * 0.4).pop();
-    $$('a[href^="#"]', nav).forEach(a => {
-      if (here && a.hash === '#' + here.id) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
+  const drawLines = () => {
+    const box = canvas.getBoundingClientRect();
+    const spot = el => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left - box.left, right: r.right - box.left, bottom: r.bottom - box.top, y: (r.top + r.bottom) / 2 - box.top };
+    };
+    const line = (from, to, on) => {
+      const a = spot(from), b = spot(to), bend = (a.right + b.left) / 2, x = a.left + 24;
+      const d = wide.matches
+        ? `M${a.right} ${a.y}C${bend} ${a.y} ${bend} ${b.y} ${b.left} ${b.y}`
+        : `M${x} ${a.bottom}V${b.y - 12}Q${x} ${b.y} ${x + 12} ${b.y}H${b.left}`;
+      return `<path pathLength="1" d="${d}"${on ? ' class="on"' : ''}/>`;
+    };
+    const start = tree.querySelector('.root');
+    const open = branches.find(li => li.classList.contains('open'));
+    // The open branch goes last so its colour sits on top
+    lines.innerHTML = [...branches].sort((a, b) => (a === open) - (b === open)).map(li => line(start, li.querySelector('button'), li === open)).join('')
+      + (open ? $$('li a', open).map(a => line(open.querySelector('button'), a, true)).join('') : '');
   };
-  let waiting = false;
-  addEventListener('scroll', () => {
-    if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; mark(); }); }
-  }, { passive: true });
-  mark();
+  const openBranch = li => {
+    branches.forEach(b => {
+      b.classList.toggle('open', b === li);
+      b.querySelector('button').setAttribute('aria-expanded', b === li);
+    });
+    drawLines();
+  };
+  const setMenu = open => {
+    tree.classList.toggle('open', open);
+    root.classList.toggle('tree-open', open);
+    button.setAttribute('aria-expanded', open);
+    button.querySelector('.word').textContent = open ? 'Close' : 'Menu';
+    $$('main, footer').forEach(el => { el.inert = open; });
+    if (open) openBranch(wide.matches ? branches[0] : null);
+  };
+  button.addEventListener('click', () => setMenu(!tree.classList.contains('open')));
+  branches.forEach(li => li.querySelector('button').addEventListener('click', () => openBranch(li.classList.contains('open') && !wide.matches ? null : li)));
+  tree.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && tree.classList.contains('open')) { setMenu(false); button.focus(); }
+  });
+  new ResizeObserver(() => { if (tree.classList.contains('open')) drawLines(); }).observe(canvas);
+
+  // Services: a link to one opens it, and "Request this" fills in the form
+  const showService = hash => {
+    const service = /^#service-\w+$/.test(hash) && document.querySelector(hash);
+    if (service) service.open = true;
+    return service;
+  };
+  // Opened as the click starts, so the page then travels to where the service ends up
+  addEventListener('click', e => { const a = e.target.closest('a[href^="#service-"]'); if (a) showService(a.hash); }, true);
+  addEventListener('hashchange', () => showService(location.hash));
+  showService(location.hash)?.scrollIntoView?.();
+  $$('.offers details').forEach(d => d.addEventListener('toggle', refresh));
+  $$('[data-service]').forEach(a => a.addEventListener('click', () => { document.getElementById('service').value = a.dataset.service; }));
+
+  // All projects: the buttons filter the cards, and the address remembers the choice
+  const filters = $$('[data-show]');
+  if (filters.length) {
+    const cards = $$('[data-kind]');
+    const show = kind => {
+      if (!filters.some(b => b.dataset.show === kind)) kind = 'all';
+      filters.forEach(b => b.setAttribute('aria-pressed', b.dataset.show === kind));
+      cards.forEach(c => { c.hidden = kind !== 'all' && !c.dataset.kind.split(' ').includes(kind); });
+      const shown = cards.filter(c => !c.hidden).length;
+      document.getElementById('count').textContent = `${shown} project${shown === 1 ? '' : 's'}`;
+      refresh();
+    };
+    filters.forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.show); show(b.dataset.show); }));
+    addEventListener('hashchange', () => show(location.hash.slice(1)));
+    show(location.hash.slice(1));
+  }
 
   // Closing picture: scattered points gather into a rising trend line, and part around the pointer
   const trend = document.querySelector('.trend canvas');
@@ -132,24 +182,23 @@
 
     // Opening
     const giant = document.querySelector('.giant');
-    const word = giant.textContent;
-    giant.innerHTML = [...word].map(c => `<span aria-hidden="true">${c}</span>`).join('');
-    gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .from('.giant span', { yPercent: 40, opacity: 0, duration: 0.9, stagger: 0.04 })
-      .from('.figure', { y: 60, opacity: 0, duration: 1 }, 0.25)
-      .from('.o1, .o2', { scale: 0.7, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.6)
-      .from('.hero .intro, .hero .actions', { opacity: 0, duration: 0.8 }, 0.8);
+    const word = giant?.textContent;
+    if (giant) {
+      giant.innerHTML = [...word].map(c => `<span aria-hidden="true">${c}</span>`).join('');
+      gsap.timeline({ defaults: { ease: 'power4.out' } })
+        .from('.giant span', { yPercent: 40, opacity: 0, duration: 0.9, stagger: 0.04 })
+        .from('.figure', { y: 60, opacity: 0, duration: 1 }, 0.25)
+        .from('.o1, .o2', { scale: 0.7, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.6)
+        .from('.hero .intro, .hero .actions', { opacity: 0, duration: 0.8 }, 0.8);
+    }
 
     const scrub = (trigger, start, end) => ({ trigger, start, end, scrub: true });
 
-    // The strip of project pictures drifts slowly one way
-    gsap.to('.row', { x: () => -innerWidth * 0.3, ease: 'none', scrollTrigger: scrub('.reel', 'top bottom', 'bottom top') });
-
     // Headings start as outlines and fill as they arrive
-    $$('.big').forEach(h => gsap.fromTo(h, { '--f': '0%' }, { '--f': '100%', ease: 'none', scrollTrigger: scrub(h, 'top 92%', 'top 58%') }));
+    $$('h2.big').forEach(h => gsap.fromTo(h, { '--f': '0%' }, { '--f': '100%', ease: 'none', scrollTrigger: scrub(h, 'top 92%', 'top 58%') }));
 
     // Everything else rises gently into place
-    $$('.say, .figures > div, .can li, .project, .card, .records li, .certs li, form').forEach(el =>
+    $$('.say, .figures > div, .can li, .feature, .offers details, .records li, .certs li, form').forEach(el =>
       gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }));
     // Experience: the line draws down to the next role, its dot fills in, then the role arrives
     $$('.job').forEach(job => {
@@ -165,7 +214,7 @@
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     return () => {
       if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); }
-      giant.textContent = word;
+      if (giant) giant.textContent = word;
     };
   });
 })();
