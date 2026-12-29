@@ -66,9 +66,10 @@ html:not(.js) .tree button{background:none;border:0;padding:8px 0}
 .hero{position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden}
 .giant{position:absolute;inset:clamp(84px,12svh,118px) 0 auto;text-align:center;font-size:19.6vw;font-weight:900;font-stretch:88%;text-transform:uppercase;letter-spacing:-.045em;text-indent:-.045em;line-height:.8;white-space:nowrap}
 .giant span{display:inline-block;text-indent:0}
-.figure{position:absolute;left:50%;bottom:0;height:min(72svh,720px);aspect-ratio:746/1238;transform:translateX(-50%)}
-.figure::before{content:"";position:absolute;left:50%;bottom:-16%;width:min(150%,94vw);aspect-ratio:1;border-radius:50%;background:var(--accent);transform:translateX(-50%);z-index:-1}
-.figure img{height:107%;width:auto;max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%)}
+/* The photo stands in an orange disc. Below the disc's middle the photo is cut to its curve, so no straight edge ever shows. */
+.figure{--mask:linear-gradient(#000 0 0) 0 0/100% 61.2% no-repeat,radial-gradient(56.2% 37.5% at 50% 61%,#000 99.6%,#0000);position:absolute;left:50%;bottom:clamp(8px,3svh,32px);height:min(71%,720px);aspect-ratio:1058/1586;transform:translateX(-50%)}
+.figure::before{content:"";position:absolute;left:50%;top:23.5%;height:75%;aspect-ratio:1;border-radius:50%;background:var(--accent);transform:translateX(-50%);z-index:-1}
+.figure img{width:100%;height:100%;-webkit-mask:var(--mask);mask:var(--mask)}
 .hero .intro{position:absolute;left:clamp(18px,4vw,60px);bottom:clamp(36px,8svh,84px);width:min(25vw,340px);font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.45;font-weight:500;margin:0}
 .hero .actions{position:absolute;right:clamp(18px,4vw,60px);bottom:clamp(36px,8svh,84px);display:flex;flex-direction:column;gap:12px;margin:0}
 .obj{position:absolute;pointer-events:none;width:clamp(90px,14vw,210px)}
@@ -256,11 +257,9 @@ footer p{margin:0}footer div.wrap p:last-child{margin-left:auto}
 @media(max-width:700px),(max-aspect-ratio:1/1){
   .hero{height:auto;max-height:none;min-height:0;padding:0 18px 48px}
   .giant{inset:92px 0 auto}
-  .figure{position:relative;height:auto;width:min(76vw,430px);aspect-ratio:746/1100;margin-top:calc(92px + 9vw);overflow:visible}
-  .figure::before{width:min(118%,100vw);bottom:-12%}
-  .figure img{height:auto;width:100%;clip-path:inset(0 0 1.8% 0)}
+  .figure{position:relative;bottom:0;height:auto;width:min(80vw,430px);margin-top:calc(92px + 9vw)}
   .hero .intro,.hero .actions{position:relative;inset:auto;width:auto;z-index:1}
-  .hero .intro{margin:-6px -18px 0;padding:28px 18px 0;background:var(--ink);max-width:none;font-size:1.2rem}
+  .hero .intro{margin:28px 0 0;max-width:none;font-size:1.2rem}
   .hero .actions{flex-direction:row;flex-wrap:wrap;margin-top:22px}
   .o1{left:-4vw;top:34%;width:26vw}.o2{right:2vw;top:24%;width:20vw}
 }
@@ -291,15 +290,13 @@ footer p{margin:0}footer div.wrap p:last-child{margin-left:auto}
 @media(max-width:420px){.top{gap:6px;padding-left:12px}.menu{gap:7px;font-size:.92rem}.menu svg{width:21px}.word{padding-left:7px}.top .resume{padding-inline:14px;font-size:.95rem}}
 @media(max-width:350px){.word{position:absolute;clip-path:inset(50%)}}
 @media(prefers-reduced-motion:no-preference){
-  /* The photo comes down from the top. motion.js starts it once the photo has loaded, and again after each
+  /* The photo and its disc come down from the top together. motion.js starts it once the photo has loaded, and again after each
      trip down the page. If that script never runs, the photo still comes down after three seconds. */
-  .js .figure img{animation:drop 1.25s 3s cubic-bezier(.2,.8,.25,1) both;will-change:translate}
-  .js .figure.land img{animation:land 1.25s cubic-bezier(.2,.8,.25,1) both}
-  .js .figure.away img{animation:none;translate:0 -130%}
-  @keyframes drop{from{translate:0 -130%}to{translate:0 0}}
-  @keyframes land{from{translate:0 -130%}to{translate:0 0}}
-  .figure::before{animation:pop .8s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes pop{from{scale:.7;opacity:0}to{scale:1;opacity:1}}
+  .js .figure{animation:drop 1.25s 3s cubic-bezier(.2,.8,.25,1) both;will-change:translate}
+  .js .figure.land{animation:land 1.25s cubic-bezier(.2,.8,.25,1) both}
+  .js .figure.away{animation:none;translate:0 -160%}
+  @keyframes drop{from{translate:0 -160%}to{translate:0 0}}
+  @keyframes land{from{translate:0 -160%}to{translate:0 0}}
   /* The 3D objects sink, then rise again */
   .obj{animation:sink 3.4s ease-in-out infinite alternate}
   .o2{animation-delay:-1.7s}.o3{animation-delay:-.9s}.o4{animation-delay:-2.6s}
