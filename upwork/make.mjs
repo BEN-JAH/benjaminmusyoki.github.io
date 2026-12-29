@@ -55,7 +55,7 @@ function home() {
     [/      <p class="more">.*?<\/p>\n/],
     [/<div class="wrap contact-grid">.*?<\/form>\s*<\/div>/, `<div class="wrap">
       <h2 class="big" id="contact-h">Let’s talk data</h2>
-      <p class="lead">Tell me about your project, or send me a sample of your data. I’m based in Nairobi and fully open to remote work.</p>
+      <p class="lead">Tell me about your project, or send me a sample of your data. I’m open to opportunities worldwide.</p>
       <p><a class="btn hot" ${MESSAGE}</p>
     </div>`],
     [/<p><a href="Benjamin[^\n]*<\/p>/, `<p><a ${MESSAGE}</p>`],
