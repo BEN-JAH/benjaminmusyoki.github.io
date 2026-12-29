@@ -4,7 +4,7 @@ Live at https://benmusyoki.vercel.app/
 
 A static site with no build step. Open `index.html`, or run `python3 -m http.server` in this folder.
 
-- `index.html`: the home page, with the best four projects, what I do, how I can help, experience and contact form
+- `index.html`: the home page, with the best four projects, what I do, experience and contact form
 - `all-projects.html`: every project, with buttons to filter them. `about.html`: background and certificates.
 - `style.css`: the design of every page
 - `motion.js`: the tree menu, project filters, smooth scrolling and animation. The menu is written out in all three pages, so change it in each. The page stays still for visitors who ask for reduced motion.

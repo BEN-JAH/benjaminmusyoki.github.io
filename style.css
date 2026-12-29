@@ -85,18 +85,20 @@ html:not(.js) .tree button{background:none;border:0;padding:8px 0}
 .figures dt{color:var(--mute);line-height:1.4;font-weight:500;max-width:26ch}
 
 .sheet{--on:var(--ink);--mute:#4a4845;--line:#0d0d0d;color-scheme:light;position:relative;color:var(--ink);border-radius:clamp(32px,5vw,72px);padding-block:clamp(72px,10vw,150px)}
-.bone{background:var(--bone)}
+.white{background:#fff}
 .raised{--on:var(--bone);--mute:#b5b3ae;--line:#444443;color-scheme:dark;background:var(--raised);color:var(--bone)}
 .can{margin-top:clamp(36px,5vw,72px)}
 .can li{border-top:2px solid var(--ink)}
 .can summary{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:8px 48px;align-items:center;padding:clamp(20px,2.5vw,34px) 0;cursor:pointer;list-style:none;transition:padding .35s,background .35s}
 .can summary::-webkit-details-marker{display:none}
-@media(hover:hover){.can summary:hover{background:#e3dcd1;padding-inline:24px}}
+@media(hover:hover){.can summary:hover{background:var(--bone);padding-inline:24px}}
 .can h3{font-size:clamp(1.7rem,3.7vw,3.2rem);font-weight:800;font-stretch:90%;letter-spacing:-.03em}
 .can p{margin:0}
 .breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px;padding:4px 0 clamp(28px,3vw,44px)}
 .breakdown dt{font-weight:800;font-size:1.15rem}
 .breakdown dd{max-width:52ch}
+.can .btn{margin-bottom:clamp(28px,3vw,44px)}
+.can .btn:hover{background:var(--accent);color:var(--ink)}
 .toolset{border-top:2px solid var(--ink);padding-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
 .toolset dt{font-weight:800}
 
@@ -115,23 +117,8 @@ html:not(.js) .tree button{background:none;border:0;padding:8px 0}
 .feature .go{text-decoration:underline;text-decoration-thickness:1px}
 .feature:hover .go{color:var(--accent)}
 
-.offers{margin-top:clamp(28px,4vw,52px);border-bottom:2px solid var(--on)}
-.offers details{border-top:2px solid var(--on)}
-.offers summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,2.2vw,30px) 0;cursor:pointer;list-style:none}
-.offers summary::-webkit-details-marker{display:none}
-.offers h3{font-size:clamp(1.6rem,3.7vw,3.2rem);font-weight:800;font-stretch:90%;letter-spacing:-.03em}
-.offers summary:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
 .sign{flex:none;width:clamp(24px,2.4vw,34px);aspect-ratio:1;background:linear-gradient(var(--on) 0 0) 50%/100% 4px no-repeat,linear-gradient(var(--on) 0 0) 50%/4px 100% no-repeat}
 [open]>summary .sign{background-size:100% 4px,4px 0}
-.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 56px;align-items:end;padding-bottom:clamp(26px,3vw,44px)}
-.offer dl{display:grid;gap:14px}
-.offer dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2px 28px}
-.offer dt{font-weight:700}
-.offer dd{max-width:58ch}
-.offer .btn.hot:hover{background:var(--ink);color:var(--bone)}
-/* What I do and How I can help share one light sheet */
-.skills{border-end-start-radius:0;border-end-end-radius:0;padding-bottom:clamp(36px,5vw,75px)}
-.services{border-start-start-radius:0;border-start-end-radius:0;padding-top:clamp(36px,5vw,75px);margin-top:-1px}
 figcaption{margin-top:14px;font-size:.94rem;color:var(--mute)}
 pre{margin:0;padding:clamp(18px,2.2vw,28px);background:#1a1a1a;border-radius:20px;overflow-x:auto;font:400 .84rem/1.75 "JetBrains Mono",ui-monospace,monospace}
 code{font:inherit}
@@ -255,7 +242,6 @@ footer p{margin:0}footer div.wrap p:last-child{margin-left:auto}
 @media(max-width:940px){
   .certs,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .contact-grid{grid-template-columns:minmax(0,1fr)}
-  .offer{grid-template-columns:minmax(0,1fr);justify-items:start}
   .job{grid-template-columns:minmax(0,1fr);padding-left:34px}
   .job::before{left:8px;top:8px;bottom:-8px}
   .job::after{left:0;top:6px}
@@ -291,7 +277,7 @@ footer p{margin:0}footer div.wrap p:last-child{margin-left:auto}
   .can summary{grid-template-columns:minmax(0,1fr) auto;gap:8px 20px}
   .can p{grid-area:2/1}
   .can .sign{grid-area:1/2}
-  .role dl div,.offer dl div{grid-template-columns:minmax(0,1fr)}
+  .role dl div{grid-template-columns:minmax(0,1fr)}
   .o3{top:-1%;width:22vw}.o4{top:1%;width:20vw}
   .direct li{grid-template-columns:74px minmax(0,1fr)}.direct a{font-size:clamp(.86rem,4vw,1.05rem)}
   .filters button{padding:8px 15px;font-size:.96rem}

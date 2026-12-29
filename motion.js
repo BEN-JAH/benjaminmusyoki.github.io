@@ -53,17 +53,17 @@
   });
   new ResizeObserver(() => { if (tree.classList.contains('open')) drawLines(); }).observe(canvas);
 
-  // How I can help: a link to one item opens it, and "Get in touch" fills in the form
-  const showService = hash => {
-    const service = /^#service-\w+$/.test(hash) && document.querySelector(hash);
-    if (service) service.open = true;
-    return service;
+  // What I do: a link to one item opens it, and "Get in touch" fills in the form
+  const showSkill = hash => {
+    const skill = /^#skill-\w+$/.test(hash) && document.querySelector(hash);
+    if (skill) skill.open = true;
+    return skill;
   };
   // Opened as the click starts, so the page then travels to where the service ends up
-  addEventListener('click', e => { const a = e.target.closest('a[href^="#service-"]'); if (a) showService(a.hash); }, true);
-  addEventListener('hashchange', () => showService(location.hash));
-  showService(location.hash)?.scrollIntoView?.();
-  $$('.offers details, .can details').forEach(d => d.addEventListener('toggle', refresh));
+  addEventListener('click', e => { const a = e.target.closest('a[href^="#skill-"]'); if (a) showSkill(a.hash); }, true);
+  addEventListener('hashchange', () => showSkill(location.hash));
+  showSkill(location.hash)?.scrollIntoView?.();
+  $$('.can details').forEach(d => d.addEventListener('toggle', refresh));
   $$('[data-service]').forEach(a => a.addEventListener('click', () => { document.getElementById('service').value = a.dataset.service; }));
 
   // All projects: the buttons filter the cards, and the address remembers the choice
@@ -208,7 +208,7 @@
     $$('h2.big').forEach(h => gsap.fromTo(h, { '--f': '0%' }, { '--f': '100%', ease: 'none', scrollTrigger: scrub(h, 'top 92%', 'top 58%') }));
 
     // Everything else rises gently into place
-    $$('.say, .figures > div, .can li, .feature, .offers details, .records li, .certs li, form').forEach(el =>
+    $$('.say, .figures > div, .can li, .feature, .records li, .certs li, form').forEach(el =>
       gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }));
     // Experience: the line draws down to the next role, its dot fills in, then the role arrives
     $$('.job').forEach(job => {
