@@ -18,7 +18,7 @@ const OUT = path.join(HERE, 'site');
 const MESSAGE = 'href="https://www.upwork.com/freelancers/~018b188acdb6fbc6d2" target="_blank" rel="noopener">Message me on Upwork</a>';
 
 // Nothing in the result may contain these
-const BANNED = /benjaminmbithi|mailto:|tel:|718 ?404|linkedin|formspree|github\.com\/BEN-JAH|benjaminmusyoki-github-io|Musyoki-Resume|<form/i;
+const BANNED = /benjaminmbithi|mailto:|tel:|718 ?404|linkedin|formspree|github\.com\/BEN-JAH|benjaminmusyoki-github-io|benmusyoki\.vercel|Musyoki-Resume|<form/i;
 
 const SQL_PAGES = [
   { folder: 'covid-19-sql', file: 'covid-19-analysis.sql', title: 'COVID-19 analysis',
