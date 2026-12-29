@@ -1,0 +1,98 @@
+.stock main>*{max-width:min(1040px,100%)}
+.page.stock h1{font-size:clamp(2.6rem,7.4vw,6rem)}
+.panel{margin:36px 0 0;padding:clamp(20px,4vw,52px);background:var(--raised);border:1px solid var(--line);border-radius:clamp(24px,3vw,44px);scroll-margin-top:90px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.pick label,.assume label{margin:0}
+select{font:700 1rem Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bone);border:0;border-radius:999px;min-height:50px;padding:10px 20px;max-width:100%;color-scheme:light}
+.page .panel h2{margin:30px 0 14px;font-size:clamp(2rem,5vw,4rem);font-weight:900;font-stretch:88%;letter-spacing:-.035em;line-height:.98}
+.page .game h2{margin-top:0}
+.page .panel h3{margin:0 0 20px}
+.say-it{font-size:1.15rem;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:28px 0;border-block:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:18px 0}
+.facts dt{color:var(--mute);font-size:.97rem;line-height:1.35}
+.facts dd{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800;font-stretch:92%;letter-spacing:-.025em;line-height:1.15}
+
+.chart{position:relative;touch-action:pan-y}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font:500 13px Archivo,system-ui,sans-serif;fill:var(--mute)}
+.chart .name{fill:var(--bone);font-weight:700;stroke:var(--raised);stroke-width:5px;paint-order:stroke}
+.grid{stroke:#333332}
+.base{stroke:#868480}
+.past,.next,.real{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.past,.real{stroke:var(--bone)}
+.next{stroke:var(--accent);stroke-dasharray:2 6}
+.band{fill:var(--accent);opacity:.24}
+.unseen{fill:#ffffff0a}
+.dot{fill:var(--bone);stroke:var(--raised);stroke-width:2}
+.dot.hot{fill:var(--accent)}
+.cross{stroke:#868480}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bone);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:.88rem;line-height:1.35;white-space:nowrap}
+.tip strong{display:block;font-size:1rem}
+.tip[hidden]{display:none}
+
+.assume{margin:34px 0 26px}
+.assume p{margin:6px 0 0}
+input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:min(460px,100%);height:44px;margin:4px 0 0;padding:0;background:none;border:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:#868480}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:#868480}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border:0;border-radius:50%;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--accent)}
+summary{font-weight:700;padding-block:10px;cursor:pointer}
+details .scroll{margin-top:10px}
+.stock .scroll table{min-width:0}
+
+.round{margin:30px 0 0;font-weight:700;color:var(--mute)}
+.page .game h3{font-size:clamp(1.6rem,3vw,2.4rem);margin:4px 0 14px}
+.page .game h3:focus{outline:none}
+.game form{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-top:28px;padding:0;background:none;border-radius:0}
+.game form label{margin-bottom:8px}
+.game form input{width:210px;margin:0;font-size:1.3rem;font-weight:700;min-height:52px}
+.game form .btn{min-height:54px}
+.shelves{display:grid;gap:26px;margin-top:30px}
+.shelf h4{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-bottom:12px;font-size:1.15rem}
+.shelf p{margin:10px 0 0;color:var(--mute)}
+.boxes{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:8px;border-bottom:4px solid #868480}
+.boxes i{width:clamp(17px,2.4vw,24px);aspect-ratio:1;border-radius:4px;background:var(--bone)}
+.boxes .left,.key .left{background:repeating-linear-gradient(45deg,#8e8b86 0 3px,#44423f 3px 6px)}
+.boxes .short,.key .short{background:none;border:2.5px dashed var(--accent)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:.94rem;color:var(--mute)}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:17px;height:17px;border-radius:4px;background:var(--bone)}
+.game .files{margin:28px 0 0}
+.game .chart{margin-top:22px}
+.copied{margin:12px 0 0;min-height:1.6em}
+
+.page #findings{margin-top:30px}
+.method{display:grid;grid-template-columns:290px minmax(0,1fr) 54px;gap:14px;align-items:center;margin-bottom:10px}
+.method strong{text-align:right;font-variant-numeric:tabular-nums}
+.track{display:block;height:20px}
+.fill{display:block;height:100%;background:#8e8b86;border-radius:0 4px 4px 0}
+.mine .fill{background:var(--accent)}
+.mine span:first-child{font-weight:700}
+.page main .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:min(1040px,100%);margin:0;padding:0;list-style:none}
+.how li{margin:0!important;padding:clamp(22px,2.6vw,32px);background:var(--bone);color:var(--ink);border-radius:28px}
+.page .how h3{margin:0 0 12px}
+.how p{margin:0}
+.stock .files{margin:26px 0 0;max-width:none}
+.hire{margin-top:clamp(64px,8vw,110px);padding:clamp(28px,5vw,64px);background:var(--accent);color:var(--ink);border-radius:clamp(28px,4vw,56px)}
+.page .hire h2{margin:0 0 18px;font-size:clamp(2rem,5vw,4rem);font-weight:900;font-stretch:88%;letter-spacing:-.035em;line-height:.98}
+.hire p{font-size:1.15rem;font-weight:500}
+.hire .btn.ghost{background:none;color:var(--ink);border-color:var(--ink)}
+.hire .btn:hover{background:var(--bone);color:var(--ink)}
+.stock .btn:disabled{opacity:.5;cursor:default}
+@media(prefers-reduced-motion:no-preference){
+  .boxes i{animation:drop .35s backwards;animation-delay:calc(var(--n)*14ms)}
+  @keyframes drop{from{opacity:0;translate:0 -14px}}
+}
+@media(max-width:760px){
+  .page main .how{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts div{flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:16px;padding:12px 0}
+  .facts div+div{border-top:1px solid var(--line)}
+  .facts dd{text-align:right;flex:none}
+  .method{grid-template-columns:minmax(0,1fr) 44px;gap:2px 12px;margin-bottom:14px}
+  .method span:first-child{grid-column:1/-1}
+  .pick select,.game form .btn,.game form input{width:100%}
+  .game form>div{width:100%}
+}

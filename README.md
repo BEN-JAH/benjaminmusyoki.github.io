@@ -8,6 +8,7 @@ A static site with no build step. Open `index.html`, or run `python3 -m http.ser
 - `motion.js`: the menu, smooth scrolling and animation. The page stays still for visitors who ask for reduced motion.
 - `projects/`: Python and automation work. Each folder holds the code and the `index.html` page that shows it.
 - `projects/data-checker/`: the data checker. `checks.js` holds the checks and `page.js` shows the results. Short link: `/data-checker`, set in `vercel.json`.
+- `projects/stock-forecast/`: the stock forecast. `forecast.py` does the work and writes `data.js` for the page. Short link: `/stock-forecast`.
 - `certificates/`: certificates that open from the page
 - `Benjamin-Musyoki-Resume.pdf`: the resume behind the Resume buttons
 - `upwork/`: builds the version linked from Upwork, which leaves out contact details because Upwork does not allow them. It is made from the main site on every change, so only edit the main site.

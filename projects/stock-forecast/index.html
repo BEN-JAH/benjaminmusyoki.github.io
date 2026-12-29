@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock forecast | Benjamin Musyoki</title>
+  <meta name="description" content="A sales forecast that tells a toy shop how much stock to order, tested on weeks it had never seen. Then try to beat it.">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="canonical" href="https://benmusyoki.vercel.app/projects/stock-forecast/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can you order stock better than a model?">
+  <meta property="og:description" content="See the sales, place your order, then find out what sold and who lost less money.">
+  <meta property="og:url" content="https://benmusyoki.vercel.app/projects/stock-forecast/index.html">
+  <meta property="og:image" content="https://benmusyoki.vercel.app/projects/stock-forecast/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="forecast.css">
+</head>
+<body class="page stock">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../../index.html">Benjamin Musyoki</a>
+  <nav aria-label="Main"><a class="resume" href="../../index.html#python">All projects</a></nav>
+</header>
+<main id="main" class="wrap">
+  <h1>How much should the shop order?</h1>
+  <p class="lead">Order too little and customers find empty shelves. Order too much and the money sits in a storeroom. This forecast reads a toy chain’s past sales and suggests an order for the next four weeks.</p>
+  <p class="files"><a class="btn hot" href="#beat">Try to beat the model</a> <a class="btn ghost" href="#tested">See how it was tested</a></p>
+
+  <section class="panel" aria-labelledby="order">
+    <div class="pick">
+      <label for="product">Choose a toy</label>
+      <select id="product"></select>
+    </div>
+    <div aria-live="polite">
+      <h2 id="order"></h2>
+      <p id="why" class="say-it"></p>
+    </div>
+    <dl class="facts" id="facts"></dl>
+    <figure>
+      <div class="chart" id="chart"></div>
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <div class="assume">
+      <label for="loss">If a toy is left over, the shop loses <output id="loss-out" for="loss"></output> of what it paid</label>
+      <input id="loss" type="range" min="5" max="75" step="5" value="25">
+      <p class="tools">This is my assumption, because the data doesn’t say. Move it and the order changes.</p>
+    </div>
+    <details><summary>See the forecast as a table</summary><div class="scroll" id="table"></div></details>
+  </section>
+
+  <section class="panel game" id="beat" aria-labelledby="beat-h">
+    <h2 id="beat-h">Beat the model</h2>
+    <p class="say-it">You run the stockroom for three rounds. You and the model see the same past sales, and you each place an order. Then the next four weeks are revealed. Whoever loses less money wins.</p>
+    <div id="game"></div>
+  </section>
+
+  <h2 id="tested">Does it work?</h2>
+  <p id="tested-lead"></p>
+  <figure class="panel">
+    <h3>Units missed for every 100 sold, on the test weeks</h3>
+    <div id="methods"></div>
+    <figcaption>Shorter is better. Four-week totals for every toy that could be forecast, over the last 24 weeks.</figcaption>
+  </figure>
+  <ul id="findings"></ul>
+
+  <h2>How it works</h2>
+  <ol class="how">
+    <li><h3>Follow recent sales</h3><p>The model keeps a running estimate for each toy. Every new week moves the estimate halfway towards what was just sold, so recent weeks count most. This is called exponential smoothing.</p></li>
+    <li><h3>Learn from its own mistakes</h3><p>It replays past forecasts and records how far off each one was. Those mistakes set the likely range around the next forecast.</p></li>
+    <li><h3>Weigh the two costs</h3><p>An empty shelf loses the profit on a sale. A leftover loses part of what the toy cost. A toy with a big profit gets extra stock, and one with a thin profit gets less.</p></li>
+  </ol>
+
+  <h2>The code</h2>
+  <p>Written in Python with Pandas, NumPy and Scikit-learn. These few lines turn a forecast into an order.</p>
+<pre tabindex="0"><code><span class="k">def</span> <span class="nf">safe_share</span>(price, cost, leftover_loss=<span class="mf">0.25</span>):
+    <span class="s1">"""How often the order should be enough."""</span>
+    profit = price - cost
+    <span class="k">return</span> profit / (profit + leftover_loss * cost)
+
+<span class="c1"># ratios: actual sales divided by forecast, for every earlier four weeks</span>
+order = forecast * np.quantile(ratios, safe_share(price, cost))</code></pre>
+  <p class="files"><a class="btn hot" href="forecast.py" download>Download the Python code</a> <a class="btn ghost" href="https://github.com/BEN-JAH/benjaminmusyoki.github.io/tree/main/projects/stock-forecast">View the project on GitHub</a></p>
+
+  <h2>What to know before you trust it</h2>
+  <ul>
+    <li>The data is a public domain practice set from <a href="https://mavenanalytics.io/data-playground/mexico-toy-sales">Maven Analytics</a>, about a fictitious toy chain in Mexico. It is the same chain as my toy store dashboard, and it ends on 30 September 2023.</li>
+    <li>It covers only one December, so the model can’t learn what Christmas does to sales.</li>
+    <li>It records sales, not demand. If a toy was out of stock, the low sales make it look unpopular.</li>
+    <li>Stock is added up across all 50 stores, so one store can run out while another has plenty. The file doesn’t date the stock count, so I treat it as the count on the last day.</li>
+    <li>Real orders also depend on delivery times, promotions and supplier minimums, which aren’t in the data.</li>
+  </ul>
+
+  <section class="hire" aria-labelledby="hire-h">
+    <h2 id="hire-h">What would this say about your stock?</h2>
+    <p>If you have past sales in a spreadsheet, I can test whether they can be forecast, and show you honestly how far off it would have been.</p>
+    <p class="files"><a class="btn" href="../../index.html#contact">Ask me about your sales</a> <a class="btn ghost" href="../../index.html#projects">See my projects</a></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Benjamin Musyoki</p>
+    <p><a href="../../index.html#contact">Contact me</a></p>
+    <p><a href="https://github.com/BEN-JAH">Visit my GitHub profile</a></p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
