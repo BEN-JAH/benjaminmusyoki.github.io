@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nashville housing cleaning | Benjamin Musyoki</title>
+  <meta name="description" content="Raw property sales records, cleaned step by step.">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../../index.html">Benjamin Musyoki</a>
+  <nav aria-label="Main"><a class="resume" href="../../index.html#sql">All projects</a></nav>
+</header>
+<main id="main" class="wrap">
+  <h1>Nashville housing cleaning</h1>
+  <p class="lead">Raw property sales records, cleaned step by step.</p>
+  <p class="tools">SQL Server, data cleaning, self joins, string functions, duplicate checks</p>
+  <p class="files"><a class="btn hot" href="nashville-housing-cleaning.sql" download>Download the SQL</a></p>
+<h2>The full script</h2>
+<pre tabindex="0"><code><span class="cm">/*</span>
+<span class="cm">Nashville housing data cleaning</span>
+<span class="cm">Database: SQL Server (T-SQL)</span>
+<span class="cm">Table:    nashvilleHousing</span>
+
+<span class="cm">This script changes the table and drops columns, so keep a copy of the original data.</span>
+<span class="cm">Run it once, from top to bottom, on a fresh import.</span>
+<span class="cm">*/</span>
+
+<span class="k">USE</span><span class="w"> </span><span class="n">portfolioProject</span><span class="p">;</span>
+<span class="k">GO</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span><span class="p">;</span>
+
+
+<span class="c1">-- 1. Standard date format</span>
+<span class="c1">-- Changing the column type removes the time, which is always midnight</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">SaleDate</span><span class="w"> </span><span class="nc">date</span><span class="p">;</span>
+<span class="k">GO</span>
+
+
+<span class="c1">-- 2. Fill in missing property addresses</span>
+<span class="c1">-- Sales with the same parcel ID are for the same property</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">ParcelID</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">PropertyAddress</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">PropertyAddress</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">matchingaddress</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">a</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">b</span>
+<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">ParcelID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">ParcelID</span>
+<span class="w"> </span><span class="ow">AND</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">PropertyAddress</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<span class="w">  </span><span class="ow">AND</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">PropertyAddress</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">a</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">PropertyAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">PropertyAddress</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">a</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">b</span>
+<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">ParcelID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">ParcelID</span>
+<span class="w"> </span><span class="ow">AND</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">PropertyAddress</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<span class="w">  </span><span class="ow">AND</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">PropertyAddress</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+<span class="k">GO</span>
+
+
+<span class="c1">-- 3. Split the property address into street and city</span>
+<span class="c1">-- REPLACE also removes the double spaces after house numbers</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">ADD</span><span class="w"> </span><span class="n">propertysplitaddress</span><span class="w"> </span><span class="nc">nvarchar</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">ADD</span><span class="w"> </span><span class="n">propertysplitcity</span><span class="w"> </span><span class="nc">nvarchar</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+<span class="k">GO</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">propertysplitaddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">REPLACE</span><span class="p">(</span><span class="k">TRIM</span><span class="p">(</span><span class="nf">SUBSTRING</span><span class="p">(</span><span class="n">PropertyAddress</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nf">CHARINDEX</span><span class="p">(</span><span class="s1">','</span><span class="p">,</span><span class="w"> </span><span class="n">PropertyAddress</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="s1">'  '</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">),</span>
+<span class="w">    </span><span class="n">propertysplitcity</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="k">TRIM</span><span class="p">(</span><span class="nf">SUBSTRING</span><span class="p">(</span><span class="n">PropertyAddress</span><span class="p">,</span><span class="w"> </span><span class="nf">CHARINDEX</span><span class="p">(</span><span class="s1">','</span><span class="p">,</span><span class="w"> </span><span class="n">PropertyAddress</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nf">LEN</span><span class="p">(</span><span class="n">PropertyAddress</span><span class="p">)))</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="nf">CHARINDEX</span><span class="p">(</span><span class="s1">','</span><span class="p">,</span><span class="w"> </span><span class="n">PropertyAddress</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">GO</span>
+
+
+<span class="c1">-- 4. Split the owner address into street, city and state</span>
+<span class="c1">-- PARSENAME splits on full stops and counts from the right</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">ADD</span><span class="w"> </span><span class="n">ownersplitaddress</span><span class="w"> </span><span class="nc">nvarchar</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">ADD</span><span class="w"> </span><span class="n">ownersplitcity</span><span class="w"> </span><span class="nc">nvarchar</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">ADD</span><span class="w"> </span><span class="n">ownersplitstate</span><span class="w"> </span><span class="nc">nvarchar</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+<span class="k">GO</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">ownersplitaddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">REPLACE</span><span class="p">(</span><span class="k">TRIM</span><span class="p">(</span><span class="nf">PARSENAME</span><span class="p">(</span><span class="nf">REPLACE</span><span class="p">(</span><span class="n">OwnerAddress</span><span class="p">,</span><span class="w"> </span><span class="s1">','</span><span class="p">,</span><span class="w"> </span><span class="s1">'.'</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">)),</span><span class="w"> </span><span class="s1">'  '</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ownersplitcity</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="k">TRIM</span><span class="p">(</span><span class="nf">PARSENAME</span><span class="p">(</span><span class="nf">REPLACE</span><span class="p">(</span><span class="n">OwnerAddress</span><span class="p">,</span><span class="w"> </span><span class="s1">','</span><span class="p">,</span><span class="w"> </span><span class="s1">'.'</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)),</span>
+<span class="w">    </span><span class="n">ownersplitstate</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="k">TRIM</span><span class="p">(</span><span class="nf">PARSENAME</span><span class="p">(</span><span class="nf">REPLACE</span><span class="p">(</span><span class="n">OwnerAddress</span><span class="p">,</span><span class="w"> </span><span class="s1">','</span><span class="p">,</span><span class="w"> </span><span class="s1">'.'</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="k">GO</span>
+
+
+<span class="c1">-- 5. Change Y and N to Yes and No in "sold as vacant"</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">SoldAsVacant</span><span class="p">,</span><span class="w"> </span><span class="nf">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sales</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">SoldAsVacant</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sales</span><span class="p">;</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">SoldAsVacant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CASE</span><span class="w"> </span><span class="n">SoldAsVacant</span>
+<span class="w">                       </span><span class="k">WHEN</span><span class="w"> </span><span class="s1">'Y'</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'Yes'</span>
+<span class="w">                       </span><span class="k">WHEN</span><span class="w"> </span><span class="s1">'N'</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'No'</span>
+<span class="w">                       </span><span class="k">ELSE</span><span class="w"> </span><span class="n">SoldAsVacant</span>
+<span class="w">                   </span><span class="k">END</span><span class="p">;</span>
+
+
+<span class="c1">-- 6. Use one name for each type of land</span>
+<span class="c1">-- The data has three spellings of the same vacant land type</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">LandUse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'VACANT RESIDENTIAL LAND'</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">LandUse</span><span class="w"> </span><span class="ow">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'VACANT RES LAND'</span><span class="p">,</span><span class="w"> </span><span class="s1">'VACANT RESIENTIAL LAND'</span><span class="p">);</span>
+
+
+<span class="c1">-- 7. Remove duplicate sales</span>
+<span class="c1">-- Keeps the first record of each sale</span>
+
+<span class="k">WITH</span><span class="w"> </span><span class="n">rownumCTE</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span><span class="p">,</span>
+<span class="w">           </span><span class="nf">ROW_NUMBER</span><span class="p">()</span><span class="w"> </span><span class="k">OVER</span><span class="w"> </span><span class="p">(</span>
+<span class="w">               </span><span class="k">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ParcelID</span><span class="p">,</span><span class="w"> </span><span class="n">PropertyAddress</span><span class="p">,</span><span class="w"> </span><span class="n">SalePrice</span><span class="p">,</span><span class="w"> </span><span class="n">SaleDate</span><span class="p">,</span><span class="w"> </span><span class="n">LegalReference</span>
+<span class="w">               </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span>
+<span class="w">           </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">row_num</span>
+<span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="p">)</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span><span class="w"> </span><span class="ow">IN</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">rownumCTE</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">row_num</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="k">GO</span>
+
+
+<span class="c1">-- 8. Delete columns that are no longer needed</span>
+<span class="c1">-- The addresses are now in the split columns</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">OwnerAddress</span><span class="p">;</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">PropertyAddress</span><span class="p">;</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="nc">TABLE</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">TaxDistrict</span><span class="p">;</span>
+<span class="k">GO</span>
+
+
+<span class="c1">-- 9. Check the cleaned data</span>
+<span class="c1">-- The last three columns should all be 0</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="nf">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">totalsales</span><span class="p">,</span>
+<span class="w">       </span><span class="nf">SUM</span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">propertysplitaddress</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">END</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">missingaddresses</span><span class="p">,</span>
+<span class="w">       </span><span class="nf">SUM</span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">SoldAsVacant</span><span class="w"> </span><span class="ow">NOT</span><span class="w"> </span><span class="ow">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'Yes'</span><span class="p">,</span><span class="w"> </span><span class="s1">'No'</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">END</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">unclearlabels</span><span class="p">,</span>
+<span class="w">       </span><span class="nf">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="o">[</span><span class="n">UniqueID </span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">repeatedids</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span><span class="p">;</span>
+
+
+<span class="c1">-- 10. Use the cleaned data: sales and median price by year</span>
+<span class="c1">-- The median is the middle price, or the average of the middle two</span>
+
+<span class="k">WITH</span><span class="w"> </span><span class="n">rankedsales</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="nf">YEAR</span><span class="p">(</span><span class="n">SaleDate</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">saleyear</span><span class="p">,</span><span class="w"> </span><span class="n">SalePrice</span><span class="p">,</span>
+<span class="w">           </span><span class="nf">ROW_NUMBER</span><span class="p">()</span><span class="w"> </span><span class="k">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nf">YEAR</span><span class="p">(</span><span class="n">SaleDate</span><span class="p">)</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">SalePrice</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pricerank</span><span class="p">,</span>
+<span class="w">           </span><span class="nf">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nf">YEAR</span><span class="p">(</span><span class="n">SaleDate</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sales</span>
+<span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">saleyear</span><span class="p">,</span>
+<span class="w">       </span><span class="nf">MAX</span><span class="p">(</span><span class="n">sales</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sales</span><span class="p">,</span>
+<span class="w">       </span><span class="nf">AVG</span><span class="p">(</span><span class="nf">CAST</span><span class="p">(</span><span class="n">SalePrice</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="nc">float</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">medianprice</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">rankedsales</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">pricerank</span><span class="w"> </span><span class="ow">IN</span><span class="w"> </span><span class="p">((</span><span class="n">sales</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">sales</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">saleyear</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">saleyear</span><span class="p">;</span>
+
+
+<span class="c1">-- 11. Sales and average price by city</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">propertysplitcity</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">city</span><span class="p">,</span>
+<span class="w">       </span><span class="nf">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sales</span><span class="p">,</span>
+<span class="w">       </span><span class="nf">AVG</span><span class="p">(</span><span class="nf">CAST</span><span class="p">(</span><span class="n">SalePrice</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="nc">float</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">averageprice</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">nashvilleHousing</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">propertysplitcity</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="nf">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">100</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sales</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span></code></pre>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Benjamin Musyoki</p>
+    <p><a href="https://www.upwork.com/freelancers/~018b188acdb6fbc6d2" target="_blank" rel="noopener">Message me on Upwork</a></p>
+  </div>
+</footer>
+</body>
+</html>
