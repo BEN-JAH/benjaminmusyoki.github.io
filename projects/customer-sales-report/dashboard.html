@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers and sales | Live dashboard</title>
+  <meta name="description" content="A dashboard you can click through: who buys, who sells and what sells, across 32 orders for a bicycle wholesaler.">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../live/dash.css">
+  <style>
+    :root{--bg:#faf6ee;--ink:#22332b;--muted:#6b6658;--line:#eadfcb;--accent:#d79a2b;--on-accent:#22332b;--head:#1f4d3a;--head-ink:#fff;--control:#2c6650;--r:8px}
+    .kpi{border-left:5px solid var(--accent);border-radius:0;display:flex;flex-direction:column;justify-content:center}
+    .kpi .v{color:#1f4d3a;font-size:27px}
+    .p0{grid-template:"k tree tree tree donut" 1.2fr "k prod prod scat scat" 1fr/180px minmax(0,1.7fr) minmax(0,.55fr) minmax(0,1fr) minmax(0,1.25fr)}
+    .p1{grid-template:"list disc" 1fr/2.3fr 1fr}
+    @media(min-width:901px){.p1 .card{height:0;min-height:100%}}
+    @media(max-width:900px){.kpi:first-child{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+<script type="module">
+import { D, start, total, by, by2, derive, rows, bars, cols, donut, dots, treemap, table, nf, pct, short, ax } from '../../live/dash.js';
+const G = '#1f4d3a', O = '#d79a2b', R = '#c8553d', sc = [G, O, R], n0 = nf(), usd = nf(2), d = v => '$' + usd(v), s = short('$'), p1 = pct(1), some = (r, f) => r.some(x => x.v > 0) ? f : null;
+let seller; const who = () => seller ??= D.seller.reduce((o, l, i) => (o[D.customer[i]] = l, o), []), people = () => D.dict.seller.map((x, i) => [x, sc[i]]);
+const products = () => rows('product', by('product', 'sales')[0]).map(x => ({ ...x, f: null }));
+const buyers = h => () => { const [a, u] = by('customer', 'total', 'units'); return { rows: rows('customer', a), cols: [{ h: 'Customer', v: x => x.label, left: 1 }, { h: 'Total sales', v: x => x.v, fmt: d }, { h: 'Units', v: x => u[x.k], fmt: n0 }, { h: 'Salesperson', v: x => D.dict.seller[who()[x.k]], left: 1 }] }; };
+start({
+  title: 'Customers and sales', data: 'data.bin',
+  note: 'This is a web copy of my Power BI report. Click any customer or salesperson to filter the rest, and click again to undo. The figures come from the AdventureWorks sample database: 32 orders placed in June 2008, with products listed by their number.',
+  slicers: [['seller', 'Salesperson'], ['customer', 'Customer']],
+  pages: [
+    { name: 'Overview', sub: 'Who buys, who sells and what sells.', cards: [
+      { area: 'k', cols: '1fr', kpi() { const [t, o, u] = total('total', 'orders', 'units'); return [['Total sales', s(t)], ['Average order', s(t / o)], ['Orders', n0(o)], ['Units sold', n0(u)], ['Products sold', n0(products().length)]].map(([t, v]) => ({ t, v })); } },
+      { area: 'tree', mh: 380, title: 'The 12 biggest customers, coloured by salesperson', legend: people, table: buyers(), draw() { const r = rows('customer', by('customer', 'total')[0], { top: 12, color: (_, k) => sc[who()[k]] }); return some(r, treemap(r, { fmt: s, name: 'of sales' })); } },
+      { area: 'donut', title: 'Share of sales by salesperson', legend: people, table() { const [a, o] = by('seller', 'total', 'orders'); return { rows: rows('seller', a), cols: [{ h: 'Salesperson', v: x => x.label, left: 1 }, { h: 'Total sales', v: x => x.v, fmt: d }, { h: 'Orders', v: x => o[x.k], fmt: n0 }] }; }, draw() { const r = rows('seller', by('seller', 'total')[0], { color: (_, k) => sc[k] }); return some(r, donut(r, { fmt: s, name: 'of sales', mid: s(total('total')[0]) })); } },
+      { area: 'prod', title: 'Top 10 products by sales', table() { const [, u] = by('product', 'sales', 'units'); return { rows: products(), cols: [{ h: 'Product number', v: x => x.label, left: 1 }, { h: 'Sales', v: x => x.v, fmt: d }, { h: 'Units', v: x => u[x.k], fmt: n0 }] }; }, draw() { const r = products().slice(0, 10).map(x => ({ ...x, label: 'Product ' + x.label })); return some(r, cols(r, { fmt: s, color: O, name: 'of sales', label: s, tick: x => x.replace('Product ', '') })); } },
+      { area: 'scat', title: 'Do bigger baskets mean bigger orders?', table: buyers(), draw() { const [a, u] = by('customer', 'total', 'units'), r = rows('customer', a); return some(r, dots(r.map(x => ({ k: x.k, f: 'customer', x: u[x.k], y: x.v, tip: `${x.label}\n${n0(u[x.k])} units, ${s(x.v)}` })), { color: R, xa: n0, ya: ax('$'), xt: 'Units ordered', alpha: .75 })); } },
+    ] },
+    { name: 'Orders', sub: 'Every order, from largest to smallest, and who gets the discounts.', cards: [
+      { area: 'list', mh: 560, scroll: true, title: 'Orders', draw() { const [t, a, b, c] = by('order', 'total', 'sub', 'tax', 'freight'), m = D.customer.reduce((o, l, i) => (o[D.order[i]] = l, o), []), f = total('sub', 'tax', 'freight', 'total');
+        return table('orders', rows('order', t).map(x => ({ ...x, o: x.k, f: 'customer', k: m[x.k] })), [{ h: 'Customer', v: x => D.dict.customer[x.k], left: 1 }, { h: 'Salesperson', v: x => D.dict.seller[who()[x.k]], left: 1 }, { h: 'Order', v: x => x.label, left: 1 }, { h: 'Subtotal', v: x => a[x.o], fmt: d }, { h: 'Tax', v: x => b[x.o], fmt: d }, { h: 'Freight', v: x => c[x.o], fmt: d }, { h: 'Total', v: x => x.v, fmt: d, bar: '#f3ddb0' }], { sort: 6, foot: ['Total', '', '', ...f.map(d)] }); } },
+      { area: 'disc', mh: 420, title: 'Biggest average discounts', table() { const [a, n] = by('customer', 'disc', 'lines'); return { rows: rows('customer', Array.from(a, (x, i) => x / n[i]), { order: '' }).filter(x => x.v >= 0), cols: [{ h: 'Customer', v: x => x.label, left: 1 }, { h: 'Average discount', v: x => x.v, fmt: p1 }] }; }, draw() { const [a, n] = by('customer', 'disc', 'lines'), r = rows('customer', Array.from(a, (x, i) => x / n[i]), { top: 12 }); return r.length ? bars(r, { fmt: p1, color: R, name: 'average discount' }) : null; } },
+    ] },
+  ],
+});
+</script>
+<noscript><p style="padding:20px">This dashboard needs JavaScript. You can see pictures of it on the <a href="index.html">project page</a>.</p></noscript>
+</body>
+</html>
