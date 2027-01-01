@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank loan report | Benjamin Musyoki</title>
+  <meta name="description" content="A Power BI report on 38,576 loans issued in 2021: what was lent, what came back and which loans went bad.">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <style>.hero-chart,.plot{border-radius:clamp(4px,1vw,14px)}</style>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../../index.html">Benjamin Musyoki</a>
+  <nav aria-label="Main"><a class="resume" href="../../all-projects.html">All projects</a></nav>
+</header>
+<main id="main" class="wrap">
+  <h1>Bank loan report</h1>
+  <p class="lead">A Power BI report on 38,576 loans issued in 2021: what was lent, what came back and which loans went bad.</p>
+  <p class="tools">Power BI, DAX measures, data modelling</p>
+  <p class="files"><a class="btn hot" href="bank-loan-dashboard.pbix" download>Download the Power BI file</a></p>
+<img class="hero-chart" src="summary.webp" width="1327" height="745" alt="Summary page: 38.6K applications, $435.8M funded and $473.1M received, with 86.2% good loans and a bad loan rate that rises from 6% for grade A to 31% for grade G">
+<h2>What it shows</h2>
+<ul class="steps"><li>$435.8M was lent and $473.1M has been received so far</li><li>86.2% of the loans are fully paid or still being paid, and 13.8% were charged off</li><li>The bad loan rate rises with every grade, from 6% for grade A to 31% for grade G</li><li>Debt consolidation is the main reason people borrow, at $232.5M</li></ul>
+<h2>Where the money went</h2>
+<img class="plot" src="overview.webp" width="1327" height="745" alt="Overview page: amount funded by month, state, loan purpose, employment length, term and home ownership" loading="lazy">
+<h2>Every loan behind the numbers</h2>
+<img class="plot" src="details.webp" width="1327" height="745" alt="Details page: a table of loans with purpose, grade, issue date, status, amount, interest rate and payment" loading="lazy">
+<p>The filters for state, grade, purpose and good or bad loans apply to all three pages. To try them, open the file in the free Power BI Desktop. The data is saved inside it, so there is no need to refresh.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Benjamin Musyoki</p>
+    <p><a href="../../index.html#contact">Contact me</a></p>
+    <p><a href="https://github.com/BEN-JAH">Visit my GitHub profile</a></p>
+  </div>
+</footer>
+</body>
+</html>
