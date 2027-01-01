@@ -169,7 +169,7 @@ function check() {
 }
 
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const item of ['img', 'fonts', 'vendor', 'certificates', 'projects', 'style.css', 'motion.js']) {
+for (const item of ['img', 'fonts', 'vendor', 'certificates', 'projects', 'live', 'style.css', 'motion.js']) {
   fs.cpSync(path.join(ROOT, item), path.join(OUT, item), { recursive: true });
 }
 fs.rmSync(path.join(OUT, 'projects', 'README.md'));
@@ -180,6 +180,8 @@ for (const name of Object.keys(PAGES)) fs.writeFileSync(path.join(OUT, name), ma
 for (const folder of fs.readdirSync(path.join(OUT, 'projects'))) {
   const file = path.join(OUT, 'projects', folder, 'index.html');
   fs.writeFileSync(file, projectPage(read(file)));
+  const dashboard = path.join(OUT, 'projects', folder, 'dashboard.html');
+  if (fs.existsSync(dashboard)) fs.writeFileSync(dashboard, swap(read(dashboard), /  <link rel="icon"/, '  <meta name="robots" content="noindex">\n  <link rel="icon"'));
 }
 for (const page of SQL_PAGES) {
   const folder = path.join(OUT, 'projects', page.folder);

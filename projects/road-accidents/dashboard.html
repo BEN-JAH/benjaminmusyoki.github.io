@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK road accidents | Live dashboard</title>
+  <meta name="description" content="A dashboard you can click through: where, when and how people were hurt on British roads in 2022, compared with 2021.">
+  <meta name="theme-color" content="#1b1b1b">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../live/dash.css">
+  <style>
+    .top{border-bottom:6px solid var(--accent)}
+    .top h1{color:var(--accent)}
+    .kpi{border-bottom:5px solid var(--c);border-radius:0;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:end;column-gap:8px}
+    .kpi .t{grid-column:1/-1}.kpi .d{text-align:right;line-height:1.25}.kpi .d b{display:block;font-size:14px}
+    .p0{grid-template:"map k k k k" auto "map veh veh spd spd" 1fr "map road road area light" 1fr/minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+    .p1{grid-template:"k k" auto "mon hr" 1fr "heat heat" 1.15fr/1.2fr 1fr}
+  </style>
+</head>
+<body>
+<script type="module">
+import { D, start, total, by, by2, derive, rows, bars, cols, stack, donut, lines, dots, heat, nf, pct, short, ax } from '../../live/dash.js';
+const Y = '#ffc20e', K = '#1b1b1b', R = '#d62839', A = '#f28c28', P = '#f3c9a0', n0 = nf(), s = short();
+const simple = (title, f, sort) => () => { const [a, b] = by(f, 'c22', 'c21'); return { sort, rows: rows(f, a, { order: '' }).map(r => ({ ...r, p: b[r.k] })), cols: [{ h: title, v: r => r.label, left: 1 }, { h: '2022', v: r => r.v, fmt: n0 }, { h: '2021', v: r => r.p, fmt: n0 }, { h: 'Change', v: r => r.v / r.p - 1, fmt: pct(1) }] }; };
+const some = (r, f) => r.some(x => x.v > 0) ? f : null;
+const kpi = () => { const t = total('a22', 'a21', 'f22', 'f21', 'e22', 'e21', 's22', 's21'), c = t[2] + t[4] + t[6], p = t[3] + t[5] + t[7];
+  return [['Casualties', c, p, Y], ['Accidents', t[0], t[1], Y], ['Fatal', t[2], t[3], K], ['Serious', t[4], t[5], R], ['Slight', t[6], t[7], A]].map(([l, a, b, col]) => { const d = a / b - 1; return { t: l, v: a >= 1e4 ? nf(1)(a / 1e3) + 'K' : n0(a), d: `<b style="color:${d > 0 ? '#b3202f' : '#2f6b49'}">${b ? (d > 0 ? '▲ ' : '▼ ') + pct(1)(Math.abs(d)) : '–'}</b>on 2021`, style: `--c:${col}` }; }); };
+const sev = [['Fatal', K], ['Serious', R], ['Slight', P]];
+start({
+  title: 'UK road accidents', data: 'data.bin',
+  note: 'This is a web copy of my Power BI report. Click any bar, slice, dot or square to filter the rest, and click it again to undo. Totals count casualties by how serious the accident was.',
+  slicers: [['weather', 'Weather'], ['surface', 'Road surface'], ['area', 'Area']],
+  prepare() {
+    const y = D.yr, u = Uint8Array;
+    derive('c22', i => y[i] ? D.cas[i] : 0, u); derive('c21', i => y[i] ? 0 : D.cas[i], u); derive('a22', i => y[i] ? D.acc[i] : 0, u); derive('a21', i => y[i] ? 0 : D.acc[i], u);
+    'fes'.split('').forEach((c, j) => { derive(c + '22', i => D.sev[i] === j ? D.c22[i] : 0, u); derive(c + '21', i => D.sev[i] === j ? D.c21[i] : 0, u); });
+  },
+  pages: [
+    { name: 'Where', sub: 'Where people were hurt on the road in 2022, and how that compares with 2021.', cards: [
+      { area: 'map', mh: 520, title: 'Where it happens: bigger dot, more casualties', note: 'Most of Scotland has no 2022 records, so part of the fall since 2021 is missing data.',
+        draw() { const [v] = by('place', 'c22'), { lat, lon } = D.meta; return dots(D.dict.place.map((_, k) => ({ k, f: 'place', x: lon[k], y: lat[k], v: v[k], tip: `${n0(v[k])} casualties\nNear ${lat[k].toFixed(1)}°N, ${Math.abs(lon[k]).toFixed(1)}°${lon[k] < 0 ? 'W' : 'E'}` })).filter(p => p.v), { color: R, ratio: .58, box: [-7.3, 2.2, 49.8, 59.3], rmin: 1.6, rmax: 13, alpha: .78 }); } },
+      { area: 'k', kpi },
+      { area: 'veh', title: 'Casualties by vehicle', table: simple('Vehicle', 'veh'), draw() { const r = rows('veh', by('veh', 'c22')[0]); return some(r, bars(r, { fmt: s, color: Y, name: 'casualties' })); } },
+      { area: 'spd', title: 'How severe, by speed limit', legend: () => sev, table() { const v = by2('speed', 'sev', 'c22'); return { rows: rows('speed', by('speed', 'c22')[0], { order: '' }), sort: 0, cols: [{ h: 'Speed limit (mph)', v: r => +r.label, left: 1 }, ...sev.map(([h], j) => ({ h, v: r => v(r.k, j), fmt: n0 }))] }; },
+        draw() { const v = by2('speed', 'sev', 'c22'), r = rows('speed', by('speed', 'c22')[0], { order: '', keep: l => +l >= 20 }).filter(x => x.v); return some(r, stack(r.map(x => ({ ...x, label: x.label + ' mph' })), sev.map(([label, color], j) => ({ label, color, f: 'sev', k: j })), { part: v, fmt: n0, full: true, tick: x => x.replace(' mph', '') })); } },
+      { area: 'road', title: 'Casualties by road type', table: simple('Road type', 'road'), draw() { const r = rows('road', by('road', 'c22')[0]); return some(r, bars(r, { fmt: s, color: K, name: 'casualties', center: true })); } },
+      ...[['area', 'area', 'Town or country'], ['light', 'light', 'Day or night']].map(([area, f, title]) => ({ area, title, mh: 260, table: simple(title, f), legend: () => D.dict[f].map((x, i) => [x, i ? K : Y]), draw() { const r = rows(f, by(f, 'c22')[0], { order: '', color: (_, k) => k ? K : Y }); return some(r, donut(r, { fmt: n0, name: 'casualties' })); } })),
+    ] },
+    { name: 'When', sub: 'When people were hurt on the road in 2022. Darker squares mean more casualties.', cards: [
+      { area: 'k', kpi },
+      { area: 'mon', title: 'Casualties by month, 2022 against 2021', legend: () => [['2021', '#a9a597'], ['2022', R]], table: simple('Month', 'month', -1), draw() { const [a, b] = by('month', 'c22', 'c21'); return lines(rows('month', a, { order: '' }), [{ label: '2021', color: '#a9a597', v: b, area: .3 }, { label: '2022', color: R, v: a, area: .35 }], { fmt: n0, axis: ax() }); } },
+      { area: 'hr', title: 'Casualties by hour', table: simple('Hour', 'hour', -1), draw() { const r = rows('hour', by('hour', 'c22')[0], { order: '', keep: l => l !== 'Unknown' }); return some(r, cols(r.map(x => ({ ...x, label: x.label + ':00' })), { fmt: n0, color: A, name: 'casualties', axis: ax(), tick: x => x.slice(0, 2) })); } },
+      { area: 'heat', mh: 330, scroll: true, title: 'Casualties by weekday and hour', draw() { const v = by2('day', 'hour', 'c22', null), h = rows('hour', [], { order: '', keep: l => l !== 'Unknown' }); return heat(rows('day', [], { order: '' }), h, v, { fmt: n0, from: '#fff6da', to: '#e2555b', width: 1000, first: 'Weekday', label: 66, tip: (a, b, c) => `${a}, ${b}:00\n${c} casualties` }); } },
+    ] },
+  ],
+});
+</script>
+<noscript><p style="padding:20px">This dashboard needs JavaScript. You can see pictures of it on the <a href="index.html">project page</a>.</p></noscript>
+</body>
+</html>
