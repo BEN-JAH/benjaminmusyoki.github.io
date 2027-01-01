@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toy store sales | Live dashboard</title>
+  <meta name="description" content="A dashboard you can click through: which toys, months and stores bring in the money for a toy chain with 50 stores.">
+  <meta name="theme-color" content="#5b3fd6">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../live/dash.css">
+  <style>
+    :root{--bg:#f4f1ff;--ink:#2b2456;--muted:#625d88;--line:#e3dcfb;--accent:#5b3fd6;--on-accent:#fff;--head:#f4f1ff;--head-ink:#2b2456;--control:#fff;--r:16px}
+    .top{border-top:10px solid;border-image:linear-gradient(90deg,#ff6b5e 25%,#ffb627 0 50%,#16b8a6 0 75%,#5b3fd6 0) 1;padding-bottom:4px}
+    .top h1{color:var(--accent)}
+    .tabs button{border-color:var(--accent);border-radius:20px}.filters select{border-radius:10px}
+    .kpi{background:var(--c);border:0;border-radius:16px;padding:12px 16px;color:#fff}
+    .kpi .t{color:inherit;font-weight:600}.kpi .v{font-size:clamp(22px,2.1vw,34px)}
+    .p0{grid-template:"k k k k k k" auto "mon mon mon mon yoy yoy" 1.1fr "prod prod cat cat loc loc" 1fr/1fr 1fr 1fr 1fr 1fr 1fr}
+    .p1{grid-template:"k k" auto "stores heat" 1fr/1.12fr 1fr}
+    @media(min-width:901px){.p1 .card{height:0;min-height:100%}}
+    @media(max-width:900px){.kpi:first-child{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+<script type="module">
+import { D, start, total, totalSkip, by, by2, derive, rows, bars, cols, stack, donut, lines, heat, table, nf, pct, short, ax } from '../../live/dash.js';
+const V = '#5b3fd6', C = '#ff6b5e', T = '#16b8a6', S = '#ffb627', B = '#3fa7f5', n0 = nf(), usd = v => Number.isFinite(v) ? '$' + n0(v) : '–', s = short('$'), cc = [V, C, T, S, B], lc = [V, T, S, C];
+const up = v => Number.isFinite(v) ? (v > 0 ? '+' : '') + pct(1)(v) : '–', some = (r, f) => r.some(x => x.v > 0) ? f : null, in18 = () => D.sel.yr !== 0;
+const growth = (a, b) => in18() && b ? a / b - 1 : NaN;
+const kpi = () => { const [r, c, u] = total('rev', 'cost', 'units'), [a, b] = totalSkip('yr', 'r18', 'r17');
+  return [['Revenue', s(r), V], ['Profit', s(r - c), '#d8432f'], ['Profit margin', pct(1)((r - c) / r), '#0b8577'], ['Growth on last year', up(growth(a, b)), '#ffb627;color:#2b2456'], ['Units sold', short()(u), '#1f73b8']].map(([t, v, c]) => ({ t, v, style: `--c:${c}` })); };
+const flat = (h, f) => () => { const [r, c, u] = by(f, 'rev', 'cost', 'units'); return { rows: rows(f, r).map(x => ({ ...x, p: x.v - c[x.k], u: u[x.k] })), cols: [{ h, v: x => x.label, left: 1 }, { h: 'Revenue', v: x => x.v, fmt: usd }, { h: 'Profit', v: x => x.p, fmt: usd }, { h: 'Margin', v: x => x.p / x.v, fmt: pct(1) }, { h: 'Units', v: x => x.u, fmt: n0 }] }; };
+const months = () => rows('month', by('month', 'rev')[0], { order: '' }).filter(x => x.v > 0), cat = () => D.dict.cat.map((c, i) => [c, cc[i]]);
+start({
+  title: 'Toy store sales', data: 'data.bin', initial: { yr: '2018' },
+  note: 'This is a web copy of my Power BI report. Click any bar, slice, store or square to filter the rest, and click it again to undo. Sales run from January 2017 to September 2018, so growth compares January to September in both years.',
+  slicers: [['yr', 'Year'], ['cat', 'Category'], ['loc', 'Store location']],
+  prepare() { const { price, cost } = D.meta;
+    derive('rev', i => D.units[i] * price[D.product[i]]); derive('cost', i => D.units[i] * cost[D.product[i]]); derive('profit', i => D.rev[i] - D.cost[i]);
+    derive('r18', i => D.yr[i] ? D.rev[i] : 0); derive('r17', i => !D.yr[i] && D.month[i] < 9 ? D.rev[i] : 0); derive('a17', i => D.yr[i] ? 0 : D.rev[i]); },
+  pages: [
+    { name: 'Sales', sub: 'Which toys, months and stores bring in the money.', cards: [
+      { area: 'k', kpi },
+      { area: 'mon', title: 'Revenue by month, split by category', legend: cat, table() { const v = by2('month', 'cat', 'rev'); return { rows: months(), sort: -1, cols: [{ h: 'Month', v: x => x.label, left: 1 }, ...D.dict.cat.map((h, j) => ({ h, v: x => v(x.k, j), fmt: usd })), { h: 'Total', v: x => x.v, fmt: usd }] }; },
+        draw() { const r = months(), v = by2('month', 'cat', 'rev'); return some(r, stack(r, cat().map(([label, color], k) => ({ label, color, f: 'cat', k })), { part: v, fmt: usd, axis: ax('$') })); } },
+      { area: 'yoy', title: '2018 against 2017', legend: () => [['2018', V], ['2017', S]], table() { const [a, b] = by(['month', 'yr'], 'r18', 'a17'); return { rows: rows('month', a, { order: '' }), sort: -1, cols: [{ h: 'Month', v: x => x.label, left: 1 }, { h: '2018', v: x => x.v || NaN, fmt: usd }, { h: '2017', v: x => b[x.k], fmt: usd }, { h: 'Change', v: x => x.v ? x.v / b[x.k] - 1 : NaN, fmt: up }] }; },
+        draw() { const [a, b] = by(['month', 'yr'], 'r18', 'a17'); return lines(rows('month', a, { order: '' }), [{ label: '2018', color: V, v: Array.from(a, x => x || NaN) }, { label: '2017', color: S, v: Array.from(b, x => x || NaN) }], { fmt: usd, axis: ax('$') }); } },
+      { area: 'prod', title: 'Top 7 products by revenue', table: flat('Product', 'product'), draw() { const r = rows('product', by('product', 'rev')[0], { top: 7 }); return some(r, bars(r, { fmt: s, color: C, name: 'revenue' })); } },
+      { area: 'cat', title: 'Profit by category', table: flat('Category', 'cat'), draw() { const r = rows('cat', by('cat', 'profit')[0], { color: (_, k) => cc[k] }); return some(r, cols(r, { fmt: usd, name: 'profit', label: s })); } },
+      { area: 'loc', title: 'Revenue by store location', legend: () => D.dict.loc.map((l, i) => [l, lc[i]]), table: flat('Location', 'loc'), draw() { const r = rows('loc', by('loc', 'rev')[0], { color: (_, k) => lc[k] }); return some(r, donut(r, { fmt: usd, name: 'revenue', hole: 0 })); } },
+    ] },
+    { name: 'Stores', sub: 'How every store and city is doing. Darker squares mean more revenue.', cards: [
+      { area: 'k', kpi },
+      { area: 'stores', mh: 520, scroll: true, title: 'All stores', draw() {
+        const [r, c, u] = by('store', 'rev', 'cost', 'units'), [a, b] = by(['store', 'yr'], 'r18', 'r17'), loc = D.loc.reduce((o, l, i) => (o[D.store[i]] = l, o), []), [R, K, U] = totalSkip('store', 'rev', 'cost', 'units'), [A, L] = totalSkip(['store', 'yr'], 'r18', 'r17');
+        return table('stores', rows('store', r).map(x => ({ ...x, loc: D.dict.loc[loc[x.k]], p: x.v - c[x.k], u: u[x.k], g: growth(a[x.k], b[x.k]) })), [{ h: 'Store', v: x => x.label, left: 1 }, { h: 'Location', v: x => x.loc, left: 1 }, { h: 'Revenue', v: x => x.v, fmt: usd, bar: '#cfc4fb' }, { h: 'Profit', v: x => x.p, fmt: usd, bar: '#ffc9c4' }, { h: 'Margin', v: x => x.p / x.v, fmt: pct(1) }, { h: 'Growth', v: x => x.g, fmt: up }, { h: 'Units', v: x => x.u, fmt: n0 }], { sort: 2, foot: ['Total', '', usd(R), usd(R - K), pct(1)((R - K) / R), up(growth(A, L)), n0(U)] }); } },
+      { area: 'heat', mh: 560, scroll: true, title: 'Revenue by city and category', draw() { const v = by2('city', 'cat', 'rev', ['city', 'cat']); return heat(rows('city', by('city', 'rev')[0], { order: '' }).filter(x => x.v > 0), rows('cat', [], { order: '' }), v, { fmt: usd, from: '#f7f4ff', to: '#8a71ec', width: 470, first: 'City', label: 122, tip: (a, b, c) => `${a}, ${b}\n${c} revenue` }); } },
+    ] },
+  ],
+});
+</script>
+<noscript><p style="padding:20px">This dashboard needs JavaScript. You can see pictures of it on the <a href="index.html">project page</a>.</p></noscript>
+</body>
+</html>

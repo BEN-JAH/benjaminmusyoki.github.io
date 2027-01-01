@@ -9,6 +9,7 @@ A static site with no build step. Open `index.html`, or run `python3 -m http.ser
 - `style.css`: the design of every page
 - `motion.js`: the tree menu, project filters, smooth scrolling and animation. The menu is written out in all three pages, so change it in each. The page stays still for visitors who ask for reduced motion.
 - `projects/`: Python, automation and Power BI work. Each folder holds the code or report file and the `index.html` page that shows it.
+- `live/`: the chart engine behind the live dashboards (`projects/*/dashboard.html`). Each one is a web copy of a Power BI report and reads its data from `data.bin`.
 - `projects/data-checker/`: the data checker. `checks.js` holds the checks and `page.js` shows the results. Short link: `/data-checker`, set in `vercel.json`.
 - `projects/stock-forecast/`: the stock forecast. `forecast.py` does the work and writes `data.js` for the page. Short link: `/stock-forecast`.
 - `certificates/`: certificates that open from the page

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank loan report | Live dashboard</title>
+  <meta name="description" content="A dashboard you can click through: 38,576 bank loans: how much was lent, how much came back, and which loans went bad.">
+  <meta name="theme-color" content="#14233c">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../live/dash.css">
+  <style>
+    :root{--bg:#f1f4f9;--ink:#14233c;--muted:#5b6678;--line:#e1e7f0;--accent:#2b6fea;--on-accent:#fff;--head:#14233c;--head-ink:#fff;--control:#233852;--r:10px}
+    .kpi{text-align:center}.kpi .d b{color:var(--ink)}
+    .p0{grid-template:"k k k" auto "don g bad" 1.2fr "stat stat stat" auto/1fr 1.45fr 1.35fr}
+    .a-g{grid-auto-rows:1fr}
+    .a-g .kpi{display:flex;flex-direction:column;justify-content:center;border-top:4px solid var(--c)}
+    .a-g .kpi .v{color:var(--c);font-size:24px}
+    .p1{grid-template:"k k k k" auto "mon mon mon st" 1fr "pur emp term st" .8fr "pur emp home st" 1fr/1.3fr 1.1fr 1fr 1.25fr}
+    .p2{grid-template:"k" auto "list" 1fr/1fr}
+    @media(max-width:900px){.a-k .kpi:first-child{grid-column:1/-1}.kpis.a-g{order:0;grid-template-columns:repeat(3,1fr)!important}.a-g .kpi{padding:9px 6px}.a-g .kpi .v{font-size:20px}}
+    @media(min-width:901px){
+      body{display:grid;grid-template:"s m" 1fr "s f" auto/208px minmax(0,1fr)}
+      .top{grid-area:s;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:22px;padding:18px 14px}
+      .top .name{flex:none}.top h1{font-size:20px;margin:10px 0 6px}
+      .tabs{order:1;flex-direction:column}.tabs button{min-height:40px;border-color:transparent;background:none}.tabs button[aria-selected=true]{background:var(--accent)}
+      .filters{order:2;flex-direction:column;align-items:stretch}.filters select{max-width:none}
+      .foot{grid-area:f}.stage{grid-area:m}
+      .a-stat{height:190px}.p2 .card{height:0;min-height:100%}
+    }
+  </style>
+</head>
+<body>
+<script type="module">
+import { D, start, total, totalSkip, by, derive, matches, rows, bars, cols, donut, lines, table, nf, pct, short, ax } from '../../live/dash.js';
+const B = '#2b6fea', R = '#d6533a', n0 = nf(), usd = v => Number.isFinite(v) ? '$' + n0(v) : '–', s = short('$'), k = short(), p1 = pct(1), p2 = pct(2), some = (r, f) => r.some(x => x.v > 0) ? f : null;
+const big = v => v >= 1e8 ? '$' + nf(1)(v / 1e6) + 'M' : s(v);
+const kpi = () => { const a = total('one', 'loan', 'paid', 'rate', 'dti'), q = ['one', 'loan', 'paid', 'rate', 'dti'].map(c => totalSkip('month', c + '12', c + '11')), avg = i => q[i].map((x, j) => x / q[0][j]);
+  return [['Loan applications', k(a[0]), q[0], n0], ['Amount funded', big(a[1]), q[1], big], ['Amount received', big(a[2]), q[2], big], ['Average interest rate', p1(a[3] / a[0]), avg(3), p1], ['Average debt-to-income', p1(a[4] / a[0]), avg(4), p1]].map(([t, v, [x, y], f]) => { const g = x / y - 1; return { t, v, d: `Dec <b>${f(x)}</b>, <b>${Number.isFinite(g) ? (g < 0 ? '▼ ' : '▲ ') + p1(Math.abs(g)) : '–'}</b> on Nov` }; }); };
+const M = [['funded', 'loan', big], ['received', 'paid', big], ['applications', 'one', n0]], me = () => M[D.opt.m], lab = () => { const [, , f] = me(); return f === n0 ? k : s; };
+const flat = (h, f, order = 'v') => () => { const [a, b, c] = by(f, 'loan', 'paid', 'one'); return { rows: rows(f, a, { order }).filter(x => x.v), sort: order ? 1 : -1, cols: [{ h, v: x => x.label, left: 1 }, { h: 'Funded', v: x => x.v, fmt: usd }, { h: 'Received', v: x => b[x.k], fmt: usd }, { h: 'Loans', v: x => c[x.k], fmt: n0 }] }; };
+const T = t => () => { const n = me()[0]; return t + (n === 'applications' ? ', number of loans' : ', amount ' + n); };
+const bar = (area, f, t, h, o = {}) => ({ area, title: t, table: flat(h, f), mh: o.mh, draw() { const r = rows(f, by(f, me()[1])[0], o); return some(r, bars(r, { fmt: lab(), color: B, name: me()[0] })); } });
+start({
+  title: 'Bank loan report', data: 'data.bin',
+  note: 'This is a web copy of my Power BI report. Click any bar, slice or point to filter the rest, and click it again to undo. All loans were issued in 2021.',
+  slicers: [['state', 'State'], ['grade', 'Loan grade'], ['purpose', 'Loan purpose'], ['good', 'Good or bad loan']],
+  options: [['m', 'Show on the Overview page', ['Amount funded', 'Amount received', 'Loan applications']]],
+  prepare() { derive('one', () => 1, Uint8Array); derive('badn', i => D.good[i], Uint8Array); for (const c of ['one', 'loan', 'paid', 'rate', 'dti']) for (const m of [11, 12]) derive(c + m, i => D.month[i] === m - 1 ? D[c][i] : 0); },
+  pages: [
+    { name: 'Summary', sub: 'How much was lent, how much came back, and how many loans went bad.', cards: [
+      { area: 'k', kpi },
+      { area: 'don', title: 'Good and bad loans', legend: () => [['Good loan', B], ['Bad loan', R]], table: flat('Loan', 'good'), draw() { const [v] = by('good', 'one'), r = rows('good', v, { order: '', color: (_, i) => i ? R : B }); return some(r, donut(r, { fmt: n0, name: 'loans', hole: .68, mid: p1(v[0] / (v[0] + v[1])) + ' good' })); } },
+      { area: 'g', cols: 'repeat(3,1fr)', kpi() { const [n, l, p] = by('good', 'one', 'loan', 'paid'); return [0, 1].flatMap(i => [['loans', n0(n[i])], ['loans, funded', big(l[i])], ['loans, received', big(p[i])]].map(([t, v]) => ({ t: (i ? 'Bad ' : 'Good ') + t, v, style: `--c:${i ? '#c2432b' : B}` }))); } },
+      { area: 'bad', title: 'Share of loans that went bad, by grade', table() { const [b, n] = by('grade', 'badn', 'one'); return { rows: rows('grade', n, { order: '' }), sort: -1, cols: [{ h: 'Grade', v: x => x.label, left: 1 }, { h: 'Loans', v: x => x.v, fmt: n0 }, { h: 'Bad loans', v: x => b[x.k], fmt: n0 }, { h: 'Bad rate', v: x => b[x.k] / x.v, fmt: p1 }] }; }, draw() { const [b, n] = by('grade', 'badn', 'one'), r = rows('grade', Array.from(b, (x, i) => x / n[i]), { order: '' }).map(x => ({ ...x, label: 'Grade ' + x.label })); return some(r, cols(r, { fmt: p1, color: R, name: 'went bad', label: pct(), tick: x => x.slice(6) })); } },
+      { area: 'stat', mh: 190, scroll: true, title: 'Loan status', draw() { const [n, l, p, r, d, l2, p2_] = by('status', 'one', 'loan', 'paid', 'rate', 'dti', 'loan12', 'paid12'), t = totalSkip('status', 'one', 'loan', 'paid', 'loan12', 'paid12', 'rate', 'dti');
+        return table('status', rows('status', n), [{ h: 'Status', v: x => x.label, left: 1 }, { h: 'Loans', v: x => x.v, fmt: n0 }, { h: 'Funded', v: x => l[x.k], fmt: usd }, { h: 'Received', v: x => p[x.k], fmt: usd }, { h: 'Funded in Dec', v: x => l2[x.k], fmt: usd }, { h: 'Received in Dec', v: x => p2_[x.k], fmt: usd }, { h: 'Interest rate', v: x => r[x.k] / x.v, fmt: p2 }, { h: 'Debt-to-income', v: x => d[x.k] / x.v, fmt: p2 }], { foot: ['Total', n0(t[0]), ...t.slice(1, 5).map(usd), p2(t[5] / t[0]), p2(t[6] / t[0])] }); } },
+    ] },
+    { name: 'Overview', sub: 'Where the money went: by month, state, purpose and borrower.', cards: [
+      { area: 'k', kpi },
+      { area: 'mon', title: T('By month'), table: flat('Month', 'month', ''), draw() { const [v] = by('month', me()[1]); return lines(rows('month', v, { order: '' }), [{ label: me()[0][0].toUpperCase() + me()[0].slice(1), color: B, v, area: .3 }], { fmt: me()[2], axis: D.opt.m === 2 ? ax() : ax('$'), label: lab() }); } },
+      bar('st', 'state', 'Top 15 states', 'State', { top: 15, mh: 480 }), bar('pur', 'purpose', 'Top 8 loan purposes', 'Purpose', { top: 8, mh: 340 }), bar('emp', 'emp', 'Years in the job', 'Years', { order: '', mh: 360 }),
+      bar('term', 'term', 'Length of loan', 'Length', { mh: 170 }), bar('home', 'home', 'Home ownership', 'Home', { mh: 230 }),
+    ] },
+    { name: 'Details', sub: 'Every loan behind the numbers. Use the filters to narrow the list.', cards: [
+      { area: 'k', kpi },
+      { area: 'list', mh: 560, scroll: true, title() { const n = total('one')[0]; return n > 200 ? `Loans: the first 200 of ${n0(n)}. Click a heading to sort all of them` : `Loans: ${n0(n)}`; }, draw() { const c = f => x => D.dict[f][D[f][x.i]], m = matches(); return m.length ? table('loans', m.map(i => ({ i })), [{ h: 'Loan number', v: x => String(D.id[x.i]), left: 1 }, { h: 'Issued', v: x => D.month[x.i] * 100 + D.d[x.i], left: 1, fmt: v => `${v % 100} ${D.dict.month[v / 100 | 0]} 2021` }, { h: 'State', v: c('state'), left: 1 }, { h: 'Purpose', v: c('purpose'), left: 1 }, { h: 'Home', v: c('home'), left: 1 }, { h: 'Grade', v: c('sub'), left: 1 }, { h: 'Status', v: c('status'), left: 1 }, { h: 'Funded', v: x => D.loan[x.i], fmt: usd }, { h: 'Interest rate', v: x => D.rate[x.i], fmt: p2 }, { h: 'Payment', v: x => D.pay[x.i], fmt: v => '$' + nf(2)(v) }, { h: 'Received', v: x => D.paid[x.i], fmt: usd }], { top: 200 }) : null; } },
+    ] },
+  ],
+});
+</script>
+<noscript><p style="padding:20px">This dashboard needs JavaScript. You can see pictures of it on the <a href="index.html">project page</a>.</p></noscript>
+</body>
+</html>

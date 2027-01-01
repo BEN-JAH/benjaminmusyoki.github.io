@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel performance | Live dashboard</title>
+  <meta name="description" content="A dashboard you can click through: revenue, occupancy and bookings for 25 hotels in four Indian cities.">
+  <meta name="theme-color" content="#14161b">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../live/dash.css">
+  <style>
+    :root{--bg:#14161b;--card:#1e222a;--ink:#f3ebdd;--muted:#b0ac9f;--line:#343944;--accent:#d0a650;--on-accent:#14161b;--head:#14161b;--head-ink:#f3ebdd;--control:#1e222a;--r:10px}
+    .top h1{color:var(--accent);font-weight:400;font-size:27px}
+    .tabs button{border-radius:0;border-color:var(--accent)}.filters select{border-radius:0}
+    .kpis{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);gap:0}
+    .kpi{background:none;border:0;border-radius:0;text-align:center;display:flex;flex-direction:column;justify-content:center}
+    .kpi+.kpi{border-top:1px solid var(--line)}
+    .kpi .v{font-size:25px}
+    .p0{grid-template:"rev rev occ occ gauge k" 1fr "city city site site day k" 1fr "city city site site rate k" 1fr/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr) 190px}
+    .p1{grid-template:"list k" 1.7fr "heat k" 1fr/minmax(0,1fr) 190px}
+    @media(min-width:901px){.p1 .card{height:0;min-height:100%}}
+    @media(max-width:900px){.kpi+.kpi{border-top:0}.kpi{border-bottom:1px solid var(--line)}.kpi:first-child{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+<script type="module">
+import { D, start, totalSkip, by, by2, derive, rows, bars, cols, stack, lines, gauge, heat, table, nf, pct, short, ax } from '../../live/dash.js';
+const G = '#d0a650', G2 = '#8a7340', J = '#5fa8a0', W = '#c25f6a', N = '#7c818d', n0 = nf(), rs = v => Number.isFinite(v) ? '₹' + n0(v) : '–', s = short('₹'), p1 = pct(1);
+// Rooms sold and rooms available are counted for each hotel, not for each website, so these skip the website and outcome filters.
+const CAP = ['site', 'status'], cap = () => totalSkip(CAP, 'sold', 'rooms'), some = (r, f) => r.some(x => x.v > 0) ? f : null;
+const kpi = () => { const [rev, n, c, st, ra] = totalSkip(null, 'rev', 'bk', 'cancelled', 'stars', 'rated'), [, rooms] = cap(); return [['Revenue', s(rev)], ['Revenue per available room', rs(rev / rooms)], ['Average daily rate', rs(rev / n)], ['Cancelled bookings', p1(c / n)], ['Average rating out of 5', nf(2)(st / ra)]].map(([t, v]) => ({ t, v })); };
+const weeks = v => rows('week', v, { order: '', keep: l => +l >= 19 && +l <= 31 }).map(x => ({ ...x, label: 'Week ' + x.label })), wk = x => x.replace('Week ', '');
+const occ = f => { const [a, b] = by([f, ...CAP], 'sold', 'rooms'); return Array.from(a, (x, i) => x / b[i]); };
+const occTable = (h, f, r) => () => { const o = occ(f); return { rows: r(o), sort: -1, cols: [{ h, v: x => x.label, left: 1 }, { h: 'Occupancy', v: x => x.v, fmt: p1 }] }; };
+const ST = [['Checked out', J, 0], ['Cancelled', W, 1], ['No show', N, 2]], KI = [['Luxury', G, 0], ['Business', G2, 1]], ser = (l, f) => l.map(([label, color, k]) => ({ label, color, f, k }));
+const split = (h, f, g, l, v, fmt) => () => { const q = by2(f, g, v); return { rows: rows(f, by(f, v)[0]), sort: l.length + 1, cols: [{ h, v: x => x.label, left: 1 }, ...l.map(([h, , k]) => ({ h, v: x => q(x.k, k), fmt })), { h: 'Total', v: x => x.v, fmt }] }; };
+start({
+  title: 'Hotel performance', data: 'data.bin',
+  note: 'This is a web copy of my Power BI report. Click any bar, point, hotel or square to filter the rest, and click it again to undo. The data covers May to July 2022.',
+  slicers: [['city', 'City'], ['room', 'Room class'], ['month', 'Month']],
+  prepare() { derive('cancelled', i => D.status[i] === 1 ? D.bk[i] : 0); derive('done', i => D.status[i] === 0 ? D.bk[i] : 0); },
+  pages: [
+    { name: 'Performance', sub: 'Revenue, occupancy and bookings for 25 hotels in four Indian cities.', cards: [
+      { area: 'k', kpi, cols: '1fr' },
+      { area: 'rev', title: 'Revenue by week', table: () => ({ rows: weeks(by('week', 'rev')[0]), sort: -1, cols: [{ h: 'Week', v: x => x.label, left: 1 }, { h: 'Revenue', v: x => x.v, fmt: rs }] }), draw() { const r = weeks(by('week', 'rev')[0]); return some(r, cols(r, { fmt: rs, color: G2, name: 'revenue', axis: ax('₹'), tick: wk })); } },
+      { area: 'occ', title: 'Occupancy by week', table: occTable('Week', 'week', weeks), draw() { const r = weeks(occ('week')); return some(r, lines(r, [{ label: 'Rooms filled', color: J, v: r.map(x => x.v) }], { fmt: p1, axis: pct(), from0: false, tick: wk })); } },
+      { area: 'gauge', mh: 220, title: 'Rooms filled', draw() { const [a, b] = cap(); return b ? gauge(a / b, { fmt: p1, color: G, back: '#3a3f4a' }) : null; } },
+      { area: 'city', title: 'Revenue by city and hotel type', legend: () => KI, table: split('City', 'city', 'kind', KI, 'rev', rs), draw() { const r = rows('city', by('city', 'rev')[0]); return some(r, stack(r, ser(KI, 'kind'), { part: by2('city', 'kind', 'rev'), fmt: s, horizontal: true, label: s })); } },
+      { area: 'site', title: 'What happens to bookings, by website', legend: () => ST, table: split('Website', 'site', 'status', ST, 'bk', n0), draw() { const r = rows('site', by('site', 'bk')[0]); return some(r, stack(r, ser(ST, 'status'), { part: by2('site', 'status', 'bk'), fmt: n0, full: true, horizontal: true, label: (v, q) => pct()(q) })); } },
+      { area: 'day', mh: 240, title: 'Occupancy by day of the week', table: occTable('Day', 'day', v => rows('day', v, { order: '' })), draw() { const r = rows('day', occ('day'), { order: '' }); return some(r, cols(r, { fmt: p1, color: J, name: 'of rooms filled', label: pct() })); } },
+      { area: 'rate', mh: 240, title: 'Average daily rate by room class', table() { const [a, b] = by('room', 'rev', 'bk'); return { rows: rows('room', a, { order: '' }), sort: -1, cols: [{ h: 'Room class', v: x => x.label, left: 1 }, { h: 'Daily rate', v: x => x.v / b[x.k], fmt: rs }, { h: 'Bookings', v: x => b[x.k], fmt: n0 }] }; }, draw() { const [a, b] = by('room', 'rev', 'bk'), r = rows('room', Array.from(a, (x, i) => x / b[i]), { order: '' }).filter(x => x.v > 0); return some(r, lines(r, [{ label: 'Daily rate', color: G, v: r.map(x => x.v), area: .18 }], { fmt: rs, axis: ax('₹'), label: rs })); } },
+    ] },
+    { name: 'Hotels', sub: 'Compare all 25 hotels, and see which weeks fill up.', cards: [
+      { area: 'k', kpi, cols: '1fr' },
+      { area: 'list', mh: 520, scroll: true, title: 'Hotel by hotel', draw() { const [rev, n, c, d, st, ra] = by('hotel', 'rev', 'bk', 'cancelled', 'done', 'stars', 'rated'), [so, ro] = by(['hotel', ...CAP], 'sold', 'rooms'), kind = D.kind.reduce((o, l, i) => (o[D.hotel[i]] = l, o), []);
+        return table('hotels', rows('hotel', rev).map(x => ({ ...x, i: x.k })), [{ h: 'Hotel', v: x => x.label, left: 1 }, { h: 'Type', v: x => D.dict.kind[kind[x.k]], left: 1 }, { h: 'Revenue', v: x => x.v, fmt: s, bar: '#6e5a2e' }, { h: 'Occupancy', v: x => so[x.k] / ro[x.k], fmt: p1, bar: '#2f5f5b' }, { h: 'RevPAR', v: x => x.v / ro[x.k], fmt: rs }, { h: 'Daily rate', v: x => x.v / n[x.k], fmt: rs }, { h: 'Checked out', v: x => d[x.k] / n[x.k], fmt: p1 }, { h: 'Cancelled', v: x => c[x.k] / n[x.k], fmt: p1 }, { h: 'Rating', v: x => st[x.k] / ra[x.k], fmt: nf(2) }], { sort: 2 }); } },
+      { area: 'heat', mh: 260, scroll: true, title: 'Occupancy by city and week', draw() { const sk = ['city', 'week', ...CAP], a = by2('city', 'week', 'sold', sk), b = by2('city', 'week', 'rooms', sk); return heat(rows('city', [], { order: '' }), rows('week', [], { order: '', keep: l => +l >= 19 && +l <= 31 }), (x, y) => a(x, y) / b(x, y), { fmt: pct(), from: '#262b34', to: '#c59a37', width: 700, first: 'City', label: 84, tip: (x, y, c) => `${x}, week ${y}\n${c} of rooms filled` }); } },
+    ] },
+  ],
+});
+</script>
+<noscript><p style="padding:20px">This dashboard needs JavaScript. You can see pictures of it on the <a href="index.html">project page</a>.</p></noscript>
+</body>
+</html>
